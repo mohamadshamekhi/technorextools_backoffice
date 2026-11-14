@@ -16,6 +16,8 @@ export type InventoryVariant = {
   productTitle: string;
   stockQty: number;
   priceOverride: number | null;
+  /** قیمت خرید هر واحد (تومان) — مبنای بهای تمام‌شده در حسابداری */
+  costPrice: number | null;
   weightGrams: number | null;
   productBasePrice: number;
   priceTiers: PriceTier[];
@@ -33,6 +35,7 @@ export type ListInventoryQuery = ListQuery & {
 export type UpdateInventoryVariantInput = {
   stockQty?: number;
   priceOverride?: number | null;
+  costPrice?: number | null;
   weightGrams?: number | null;
   isActive?: boolean;
 };

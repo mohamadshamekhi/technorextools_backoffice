@@ -1,5 +1,23 @@
 # Backoffice API
 
+## Sidebar Badges
+
+### GET {{baseUrl}}/api/v1/backoffice/badges
+
+**Badge counts**
+
+Any authenticated admin. Returns `{ tickets?, comments?, repairs?, warranties?, productQuestions?, contactMessages?, newsletter? }` — counts of items still waiting on an admin (open tickets, pending comments/questions, `received` repairs (warranties = only those linked to a warranty), `new` contact messages, active newsletter subscribers since this admin last opened the newsletter page). Keys the caller lacks the section permission for are omitted.
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### POST {{baseUrl}}/api/v1/backoffice/badges/newsletter/seen
+
+**Mark section seen**
+
+Resets this admin's badge for a seen-tracked section. `section` ∈ `newsletter`. 204 No Content; 400 for an unknown section.
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
 ## Access (RBAC)
 
 ### GET /backoffice/access/permissions
@@ -410,7 +428,7 @@ Perm: `users.manage`. Body: `updateUserSchema` (partial). `roleId` assigns a rol
 
 ## Inventory
 
-### GET /backoffice/inventory/variants?skip=0&take=20&productId={{productId}}&search&lowStock
+### GET /backoffice/inventory/variants?skip=0&take=20&productId={{productId}}&categoryId={{categoryId}}&brandId={{brandId}}&search&lowStock
 
 **List Variants**
 
@@ -419,6 +437,8 @@ Perm: `users.manage`. Body: `updateUserSchema` (partial). `roleId` assigns a rol
   - `skip=0`
   - `take=20`
   - `productId={{productId}}`
+  - `categoryId={{categoryId}}`
+  - `brandId={{brandId}}`
 
 ### PATCH /backoffice/inventory/variants/{{inventoryVariantId}}
 
@@ -1031,6 +1051,180 @@ Perm: `users.manage`. Body: `updateUserSchema` (partial). `roleId` assigns a rol
 - query:
   - `skip=0`
   - `take=50`
+
+## Accounting
+
+### GET /backoffice/accounting/accounts
+
+**List Accounts**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### POST /backoffice/accounting/accounts
+
+**Create Account**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "title": "بانک ملت - حساب جاری",
+  "kind": "bank",
+  "accountNumber": "IR120120000000001234567890",
+  "openingBalance": 50000000,
+  "salesPaymentMethod": null,
+  "isActive": true,
+  "sortOrder": 1
+}
+```
+
+### PATCH /backoffice/accounting/accounts/{{financeAccountId}}
+
+**Update Account**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "title": "بانک ملت - جاری اصلی",
+  "sortOrder": 0
+}
+```
+
+### DELETE /backoffice/accounting/accounts/{{financeAccountId}}
+
+**Delete Account**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### GET /backoffice/accounting/categories?type=expense
+
+**List Categories**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+- query:
+  - `type=expense`
+
+### POST /backoffice/accounting/categories
+
+**Create Category**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "title": "اجاره مغازه",
+  "type": "expense",
+  "affectsProfit": true,
+  "isActive": true,
+  "sortOrder": 1
+}
+```
+
+### PATCH /backoffice/accounting/categories/{{financeCategoryId}}
+
+**Update Category**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "title": "اجاره و شارژ مغازه"
+}
+```
+
+### DELETE /backoffice/accounting/categories/{{financeCategoryId}}
+
+**Delete Category**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### POST /backoffice/accounting/transactions
+
+**Create Transaction**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "type": "expense",
+  "amount": 12000000,
+  "accountId": "{{financeAccountId}}",
+  "categoryId": "{{financeCategoryId}}",
+  "occurredAt": "2026-11-14T08:00:00.000Z",
+  "description": "اجاره آبان",
+  "reference": "رسید ۴۵۸۲"
+}
+```
+
+### GET /backoffice/accounting/transactions?from=2026-10-23T00:00:00.000Z&to=2026-11-21T23:59:59.999Z&skip=0&take=20
+
+**List Transactions**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+- query:
+  - `from=2026-10-23T00:00:00.000Z`
+  - `to=2026-11-21T23:59:59.999Z`
+  - `skip=0`
+  - `take=20`
+
+### GET /backoffice/accounting/transactions/export?from=2026-10-23T00:00:00.000Z&to=2026-11-21T23:59:59.999Z
+
+**Export Transactions (CSV)**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+- query:
+  - `from=2026-10-23T00:00:00.000Z`
+  - `to=2026-11-21T23:59:59.999Z`
+
+### GET /backoffice/accounting/transactions/{{financeTransactionId}}
+
+**Get Transaction**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### PATCH /backoffice/accounting/transactions/{{financeTransactionId}}
+
+**Update Transaction**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "amount": 12500000,
+  "description": "اجاره + شارژ آبان"
+}
+```
+
+### DELETE /backoffice/accounting/transactions/{{financeTransactionId}}
+
+**Delete Transaction**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### POST /backoffice/accounting/sync-orders
+
+**Sync Orders**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### GET /backoffice/accounting/reports/profit-loss?from=2026-10-23T00:00:00.000Z&to=2026-11-21T23:59:59.999Z
+
+**Profit & Loss**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+- query:
+  - `from=2026-10-23T00:00:00.000Z`
+  - `to=2026-11-21T23:59:59.999Z`
+
+### GET /backoffice/accounting/reports/profit-loss/export?from=2026-10-23T00:00:00.000Z&to=2026-11-21T23:59:59.999Z
+
+**Export Profit & Loss (CSV)**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+- query:
+  - `from=2026-10-23T00:00:00.000Z`
+  - `to=2026-11-21T23:59:59.999Z`
 
 ## Media
 

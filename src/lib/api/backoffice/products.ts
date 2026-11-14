@@ -101,6 +101,8 @@ export type ProductVariant = {
   colorName: string | null;
   stockQty: number;
   priceOverride: number | null;
+  /** قیمت خرید هر واحد (تومان) — فقط پنل؛ مبنای بهای تمام‌شده در حسابداری */
+  costPrice: number | null;
   weightGrams: number | null;
   isActive: boolean;
 };
@@ -112,6 +114,7 @@ export type CreateVariantInput = {
   stockQty?: number;
   /** کلید الزامی، نال‌پذیر — null یعنی قیمت پایه محصول اعمال شود */
   priceOverride: number | null;
+  costPrice?: number | null;
   weightGrams?: number | null;
   isActive?: boolean;
 };

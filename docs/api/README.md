@@ -8,7 +8,7 @@
 node scripts/gen-api-docs.mjs
 ```
 
-تعداد endpointها: 148
+تعداد endpointها: 171
 
 ## Base URLs
 
@@ -63,3 +63,6 @@ node scripts/gen-api-docs.mjs
 - `{{productDocumentId}}`
 - `{{productQuestionId}}`
 - `{{contactMessageId}}`
+- `{{financeAccountId}}`
+- `{{financeCategoryId}}`
+- `{{financeTransactionId}}`

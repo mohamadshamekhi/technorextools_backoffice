@@ -6,6 +6,7 @@
 
 Body: `otpRequestSchema` — mobile (09xxxxxxxxx / +989…), optional referralCode.
 Response: `{ expiresIn, resendAfter, devCode? }`. `devCode` only when OTP_DEV_ECHO=true.
+خطاها: **429** سقف ساعتی (`OTP_MAX_PER_HOUR`) یا cooldown ارسال مجدد (`OTP_RESEND_SECONDS`) — پیام فارسی ثانیه‌های باقی‌مانده را دارد. **503** «ارسال پیامک ناموفق بود. لطفاً دوباره تلاش کنید.» وقتی ارائه‌دهنده‌ی پیامک خطا می‌دهد؛ در این حالت چالش حذف می‌شود، پس کاربر cooldown و سهمیه‌ی ساعتی نمی‌سوزاند و می‌تواند بلافاصله دوباره تلاش کند.
 
 - auth: none
 

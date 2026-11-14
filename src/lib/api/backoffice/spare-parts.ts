@@ -8,6 +8,8 @@ export type BackofficeSparePart = {
   slug: string;
   partNumber: string | null;
   price: number;
+  /** قیمت خرید هر واحد (تومان) — مبنای بهای تمام‌شده در حسابداری */
+  costPrice?: number | null;
   stockQty: number;
   weightGrams: number | null;
   isActive: boolean;
@@ -42,6 +44,7 @@ export type CreateSparePartInput = {
   slug: string;
   partNumber?: string;
   price: number;
+  costPrice?: number | null;
   stockQty: number;
   weightGrams?: number;
   isActive: boolean;

@@ -30,3 +30,4 @@ export * as mediaApi from "./backoffice/media";
 export * as productQuestionsApi from "./backoffice/product-questions";
 export * as contactApi from "./backoffice/contact";
 export * as newsletterApi from "./backoffice/newsletter";
+export * as accountingApi from "./backoffice/accounting";

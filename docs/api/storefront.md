@@ -406,6 +406,26 @@
 }
 ```
 
+## Notifications
+
+### GET /storefront/notifications
+
+**List Notifications**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### PATCH /storefront/notifications/{{notificationId}}/read
+
+**Mark Notification Read**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### POST /storefront/notifications/read-all
+
+**Mark All Notifications Read**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
 ## Repairs
 
 ### GET /storefront/repairs?skip=0&take=20
@@ -427,6 +447,19 @@
 {
   "issueDescription": "دستگاه روشن نمی‌شود و صدای غیرعادی دارد",
   "warrantySerial": "{{warrantySerial}}"
+}
+```
+
+### POST /storefront/repairs/{{repairId}}/decision
+
+**Decide Repair Quote**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "decision": "approve",
+  "note": "هزینه را تأیید می‌کنم"
 }
 ```
 

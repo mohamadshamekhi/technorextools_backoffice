@@ -74,6 +74,8 @@ type RequestOptions = {
   /** برای endpointهای بدون احراز هویت (auth/otp/*) */
   auth?: boolean;
   signal?: AbortSignal;
+  /** پاسخ متنی خام (مثلاً خروجی CSV) به‌جای JSON */
+  responseType?: "json" | "text";
 };
 
 async function getAccessToken(): Promise<string | null> {
@@ -98,7 +100,15 @@ async function request<T>(
   path: string,
   opts: RequestOptions = {},
 ): Promise<T> {
-  const { query, body, cache = "no-store", revalidate, auth = true, signal } = opts;
+  const {
+    query,
+    body,
+    cache = "no-store",
+    revalidate,
+    auth = true,
+    signal,
+    responseType = "json",
+  } = opts;
 
   // FormData → بگذار fetch خودش `Content-Type: multipart/form-data; boundary=…` را ست کند.
   const isForm = typeof FormData !== "undefined" && body instanceof FormData;
@@ -129,6 +139,7 @@ async function request<T>(
   if (res.status === 204) return undefined as T;
 
   const text = await res.text();
+  if (responseType === "text" && res.ok) return text as T;
   const parsed = text ? (JSON.parse(text) as unknown) : null;
 
   if (!res.ok) {

@@ -81,6 +81,9 @@ function VariantRow({
   const [weightGrams, setWeightGrams] = useState(
     variant.weightGrams != null ? String(variant.weightGrams) : "",
   );
+  const [costPrice, setCostPrice] = useState(
+    variant.costPrice != null ? String(variant.costPrice) : "",
+  );
   const [result, setResult] = useState<ActionResult | null>(null);
   const errors = result && !result.ok ? result.fieldErrors : undefined;
 
@@ -94,7 +97,8 @@ function VariantRow({
     isActive !== variant.isActive ||
     stockQty !== String(variant.stockQty) ||
     priceOverride !== (variant.priceOverride != null ? String(variant.priceOverride) : "") ||
-    weightGrams !== (variant.weightGrams != null ? String(variant.weightGrams) : "");
+    weightGrams !== (variant.weightGrams != null ? String(variant.weightGrams) : "") ||
+    costPrice !== (variant.costPrice != null ? String(variant.costPrice) : "");
 
   function save() {
     setResult(null);
@@ -106,7 +110,8 @@ function VariantRow({
       const stockChanged =
         stockQty !== String(variant.stockQty) ||
         priceOverride !== (variant.priceOverride != null ? String(variant.priceOverride) : "") ||
-        weightGrams !== (variant.weightGrams != null ? String(variant.weightGrams) : "");
+        weightGrams !== (variant.weightGrams != null ? String(variant.weightGrams) : "") ||
+        costPrice !== (variant.costPrice != null ? String(variant.costPrice) : "");
 
       let ok = true;
       let message = "";
@@ -129,6 +134,7 @@ function VariantRow({
           stockQty: Number(stockQty) || 0,
           priceOverride: priceOverride.trim() ? Number(priceOverride) : null,
           weightGrams: weightGrams.trim() ? Number(weightGrams) : null,
+          costPrice: costPrice.trim() ? Number(costPrice) : null,
         });
         if (!res.ok) {
           ok = false;
@@ -145,6 +151,7 @@ function VariantRow({
           stockQty: Number(stockQty) || 0,
           priceOverride: priceOverride.trim() ? Number(priceOverride) : null,
           weightGrams: weightGrams.trim() ? Number(weightGrams) : null,
+          costPrice: costPrice.trim() ? Number(costPrice) : null,
         });
         setResult({ ok: true });
       } else {
@@ -226,6 +233,22 @@ function VariantRow({
             <p role="alert" className="text-xs text-danger">{errors.weightGrams}</p>
           )}
         </div>
+        <div className="w-36 space-y-1">
+          <span className="block text-xs text-muted">قیمت خرید</span>
+          <TextInput
+            aria-label="قیمت خرید"
+            type="number"
+            dir="ltr"
+            min={0}
+            value={costPrice}
+            onChange={(e) => { setCostPrice(e.target.value); clearError("costPrice"); }}
+            aria-invalid={Boolean(errors?.costPrice) || undefined}
+            className={errors?.costPrice ? "border-danger" : ""}
+          />
+          {errors?.costPrice && (
+            <p role="alert" className="text-xs text-danger">{errors.costPrice}</p>
+          )}
+        </div>
         <CheckboxField id={`active-${variant.id}`} label="فعال" checked={isActive} onChange={setIsActive} />
         <button
           type="button"
@@ -239,7 +262,7 @@ function VariantRow({
         {result?.ok && !dirty && <span className="text-xs text-success">ذخیره شد</span>}
       </div>
       {result && !result.ok &&
-        !errors?.sku && !errors?.colorName && !errors?.stockQty && !errors?.priceOverride && !errors?.weightGrams && (
+        !errors?.sku && !errors?.colorName && !errors?.stockQty && !errors?.priceOverride && !errors?.weightGrams && !errors?.costPrice && (
           <p role="alert" className="mt-2 text-xs text-danger">{result.message}</p>
         )}
     </div>
@@ -259,6 +282,7 @@ function NewVariantForm({
   const [stockQty, setStockQty] = useState("0");
   const [priceOverride, setPriceOverride] = useState("");
   const [weightGrams, setWeightGrams] = useState("");
+  const [costPrice, setCostPrice] = useState("");
   const [isActive, setIsActive] = useState(true);
   const [result, setResult] = useState<ActionResult<{ id: string }> | null>(null);
   const errors = result && !result.ok ? result.fieldErrors : undefined;
@@ -281,6 +305,7 @@ function NewVariantForm({
         stockQty: Number(stockQty) || 0,
         priceOverride: priceOverride.trim() ? Number(priceOverride) : null,
         weightGrams: weightGrams.trim() ? Number(weightGrams) : null,
+        costPrice: costPrice.trim() ? Number(costPrice) : null,
         isActive,
       });
       if (res.ok && res.data) {
@@ -291,6 +316,7 @@ function NewVariantForm({
           stockQty: Number(stockQty) || 0,
           priceOverride: priceOverride.trim() ? Number(priceOverride) : null,
           weightGrams: weightGrams.trim() ? Number(weightGrams) : null,
+          costPrice: costPrice.trim() ? Number(costPrice) : null,
           isActive,
         });
         setSku("");
@@ -298,6 +324,7 @@ function NewVariantForm({
         setStockQty("0");
         setPriceOverride("");
         setWeightGrams("");
+        setCostPrice("");
         setIsActive(true);
       }
       setResult(res);
@@ -366,6 +393,19 @@ function NewVariantForm({
           errors={errors}
           onErrorClear={clearError}
           className="w-28"
+        />
+        <TextField
+          label="قیمت خرید"
+          name="costPrice"
+          type="number"
+          dir="ltr"
+          min={0}
+          hint="برای محاسبه‌ی سود"
+          value={costPrice}
+          onChange={setCostPrice}
+          errors={errors}
+          onErrorClear={clearError}
+          className="w-36"
         />
         <div className="pt-6">
           <CheckboxField id="new-variant-active" label="فعال" checked={isActive} onChange={setIsActive} />

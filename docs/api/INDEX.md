@@ -11,8 +11,10 @@
 - `POST /auth/logout` — Logout
 - `PATCH /auth/me` — Update Profile
 
-## Backoffice — `backoffice.md` (95)
+## Backoffice — `backoffice.md` (114)
 
+- `GET {{baseUrl}}/api/v1/backoffice/badges` — Badge counts
+- `POST {{baseUrl}}/api/v1/backoffice/badges/newsletter/seen` — Mark section seen
 - `GET /backoffice/access/permissions` — List Permissions
 - `GET /backoffice/access/roles` — List Roles
 - `POST /backoffice/access/roles` — Create Role
@@ -47,7 +49,7 @@
 - `PUT /backoffice/products/{{productId}}/related` — Replace Related
 - `POST /backoffice/products/{{productId}}/variants` — Create Variant
 - `PATCH /backoffice/products/{{productId}}/variants/{{variantId}}` — Update Variant
-- `GET /backoffice/inventory/variants?skip=0&take=20&productId={{productId}}&search&lowStock` — List Variants
+- `GET /backoffice/inventory/variants?skip=0&take=20&productId={{productId}}&categoryId={{categoryId}}&brandId={{brandId}}&search&lowStock` — List Variants
 - `PATCH /backoffice/inventory/variants/{{inventoryVariantId}}` — Update Variant Stock/Price
 - `PUT /backoffice/inventory/variants/{{inventoryVariantId}}/price-tiers` — Replace Price Tiers
 - `GET /backoffice/orders?skip=0&take=20` — List Orders
@@ -104,12 +106,29 @@
 - `GET /backoffice/reports/sales?from=2026-08-01&to=2026-09-09` — Sales Report
 - `GET /backoffice/reports/inventory?threshold=5` — Inventory Report
 - `GET /backoffice/reports/admin-logs?skip=0&take=50` — Admin Action Logs
+- `GET /backoffice/accounting/accounts` — List Accounts
+- `POST /backoffice/accounting/accounts` — Create Account
+- `PATCH /backoffice/accounting/accounts/{{financeAccountId}}` — Update Account
+- `DELETE /backoffice/accounting/accounts/{{financeAccountId}}` — Delete Account
+- `GET /backoffice/accounting/categories?type=expense` — List Categories
+- `POST /backoffice/accounting/categories` — Create Category
+- `PATCH /backoffice/accounting/categories/{{financeCategoryId}}` — Update Category
+- `DELETE /backoffice/accounting/categories/{{financeCategoryId}}` — Delete Category
+- `POST /backoffice/accounting/transactions` — Create Transaction
+- `GET /backoffice/accounting/transactions?from=2026-10-23T00:00:00.000Z&to=2026-11-21T23:59:59.999Z&skip=0&take=20` — List Transactions
+- `GET /backoffice/accounting/transactions/export?from=2026-10-23T00:00:00.000Z&to=2026-11-21T23:59:59.999Z` — Export Transactions (CSV)
+- `GET /backoffice/accounting/transactions/{{financeTransactionId}}` — Get Transaction
+- `PATCH /backoffice/accounting/transactions/{{financeTransactionId}}` — Update Transaction
+- `DELETE /backoffice/accounting/transactions/{{financeTransactionId}}` — Delete Transaction
+- `POST /backoffice/accounting/sync-orders` — Sync Orders
+- `GET /backoffice/accounting/reports/profit-loss?from=2026-10-23T00:00:00.000Z&to=2026-11-21T23:59:59.999Z` — Profit & Loss
+- `GET /backoffice/accounting/reports/profit-loss/export?from=2026-10-23T00:00:00.000Z&to=2026-11-21T23:59:59.999Z` — Export Profit & Loss (CSV)
 - `POST /backoffice/media/upload` — Upload File
 - `GET /backoffice/media?ownerType=PRODUCT&ownerId={{productId}}` — List Media by Owner
 - `PATCH /backoffice/media/{{mediaId}}` — Update Media
 - `DELETE /backoffice/media/{{mediaId}}` — Delete Media
 
-## Storefront — `storefront.md` (46)
+## Storefront — `storefront.md` (50)
 
 - `GET /storefront/catalog/categories` — Category Tree
 - `GET /storefront/catalog/brands` — List Brands
@@ -154,8 +173,12 @@
 - `POST /storefront/tickets` — Create Ticket
 - `GET /storefront/tickets/{{ticketId}}` — Ticket Detail
 - `POST /storefront/tickets/{{ticketId}}/messages` — Reply Ticket
+- `GET /storefront/notifications` — List Notifications
+- `PATCH /storefront/notifications/{{notificationId}}/read` — Mark Notification Read
+- `POST /storefront/notifications/read-all` — Mark All Notifications Read
 - `GET /storefront/repairs?skip=0&take=20` — List Repair Requests
 - `POST /storefront/repairs` — Create Repair Request
+- `POST /storefront/repairs/{{repairId}}/decision` — Decide Repair Quote
 - `GET /storefront/repairs/{{repairId}}` — Repair Request Detail
 
 ## Health — `health.md` (1)

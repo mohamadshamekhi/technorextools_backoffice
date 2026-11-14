@@ -26,6 +26,7 @@ import {
   MapPin,
   Search,
   BarChart3,
+  Calculator,
   type LucideIcon,
 } from "lucide-react";
 import type { BadgeKey } from "@/lib/api/backoffice/badges";
@@ -53,6 +54,7 @@ export const navItems: NavItem[] = [
   { title: "روش‌های پرداخت", href: "/payment-methods", icon: Wallet, section: "فروش" },
   { title: "کدهای تخفیف", href: "/discounts", icon: BadgePercent, section: "فروش" },
   { title: "روش‌های ارسال", href: "/shipping", icon: Truck, section: "فروش" },
+  { title: "حسابداری", href: "/accounting", icon: Calculator, section: "فروش" },
 
   { title: "محصولات", href: "/products", icon: Package, section: "کاتالوگ" },
   { title: "دسته‌بندی‌ها", href: "/categories", icon: Layers, section: "کاتالوگ" },

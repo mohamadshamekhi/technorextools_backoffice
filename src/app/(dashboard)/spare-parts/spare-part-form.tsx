@@ -37,6 +37,9 @@ export function SparePartForm({
   const [slug, setSlug] = useState(part?.slug ?? "");
   const [partNumber, setPartNumber] = useState(part?.partNumber ?? "");
   const [price, setPrice] = useState(part ? String(part.price) : "");
+  const [costPrice, setCostPrice] = useState(
+    part?.costPrice != null ? String(part.costPrice) : "",
+  );
   const [stockQty, setStockQty] = useState(part ? String(part.stockQty) : "0");
   const [weight, setWeight] = useState(part?.weightGrams ? String(part.weightGrams) : "");
   const [isActive, setIsActive] = useState(part?.isActive ?? true);
@@ -53,6 +56,10 @@ export function SparePartForm({
     const priceNum = Number(price);
     if (price.trim() === "" || !Number.isFinite(priceNum) || priceNum < 0) {
       errs.price = "قیمت معتبر وارد کنید.";
+    }
+    const costNum = Number(costPrice);
+    if (costPrice.trim() !== "" && (!Number.isInteger(costNum) || costNum < 0)) {
+      errs.costPrice = "قیمت خرید باید عدد صحیح نامنفی باشد.";
     }
     const stockNum = Number(stockQty);
     if (!Number.isInteger(stockNum) || stockNum < 0) {
@@ -72,6 +79,7 @@ export function SparePartForm({
       slug: slug.trim(),
       ...(partNumber.trim() && { partNumber: partNumber.trim() }),
       price: priceNum,
+      costPrice: costPrice.trim() ? costNum : null,
       stockQty: stockNum,
       ...(weight.trim() && { weightGrams: weightNum }),
       isActive,
@@ -126,6 +134,18 @@ export function SparePartForm({
           dir="ltr"
           value={price}
           onChange={setPrice}
+          errors={errors}
+          onErrorClear={clearError}
+        />
+        <TextField
+          label="قیمت خرید (تومان)"
+          name="costPrice"
+          type="number"
+          min={0}
+          dir="ltr"
+          hint="برای محاسبه‌ی سود در حسابداری"
+          value={costPrice}
+          onChange={setCostPrice}
           errors={errors}
           onErrorClear={clearError}
         />
