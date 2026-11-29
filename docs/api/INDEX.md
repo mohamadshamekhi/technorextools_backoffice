@@ -11,7 +11,7 @@
 - `POST /auth/logout` — Logout
 - `PATCH /auth/me` — Update Profile
 
-## Backoffice — `backoffice.md` (114)
+## Backoffice — `backoffice.md` (120)
 
 - `GET {{baseUrl}}/api/v1/backoffice/badges` — Badge counts
 - `POST {{baseUrl}}/api/v1/backoffice/badges/newsletter/seen` — Mark section seen
@@ -127,6 +127,12 @@
 - `GET /backoffice/media?ownerType=PRODUCT&ownerId={{productId}}` — List Media by Owner
 - `PATCH /backoffice/media/{{mediaId}}` — Update Media
 - `DELETE /backoffice/media/{{mediaId}}` — Delete Media
+- `GET /backoffice/crawler/jobs` — List Jobs
+- `POST /backoffice/crawler/jobs` — Create Job
+- `PATCH /backoffice/crawler/jobs/{{crawlerJobId}}` — Update Job
+- `POST /backoffice/crawler/jobs/{{crawlerJobId}}/run` — Trigger Job (manual run)
+- `GET /backoffice/crawler/jobs/{{crawlerJobId}}/runs?skip=0&take=10` — List Runs
+- `DELETE /backoffice/crawler/jobs/{{crawlerJobId}}` — Delete Job
 
 ## Storefront — `storefront.md` (50)
 

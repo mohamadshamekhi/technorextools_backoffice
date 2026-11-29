@@ -31,3 +31,6 @@ export * as productQuestionsApi from "./backoffice/product-questions";
 export * as contactApi from "./backoffice/contact";
 export * as newsletterApi from "./backoffice/newsletter";
 export * as accountingApi from "./backoffice/accounting";
+export * as crawlerApi from "./backoffice/crawler";
+export type { CrawlerJob, CrawlerRun, CrawlerJobSchedule, CreateCrawlerJobInput, UpdateCrawlerJobInput } from "./backoffice/crawler";
+export { SCHEDULE_LABELS } from "./backoffice/crawler";

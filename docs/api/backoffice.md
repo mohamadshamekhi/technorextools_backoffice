@@ -1263,3 +1263,64 @@ Perm: `users.manage`. Body: `updateUserSchema` (partial). `roleId` assigns a rol
 **Delete Media**
 
 - auth: (inherits collection default: Bearer {{accessToken}})
+
+## Crawler
+
+### GET /backoffice/crawler/jobs
+
+**List Jobs**
+
+Returns all crawler jobs. Requires crawler.manage permission.
+
+- auth: Bearer {{accessToken}}
+
+### POST /backoffice/crawler/jobs
+
+**Create Job**
+
+Creates a crawler job. Schema: createCrawlerJobSchema. schedule: every_30m|every_1h|every_6h|every_12h|every_24h.
+
+- auth: Bearer {{accessToken}}
+
+```json
+{"name":"بررسی موجودی pumaair","schedule":"every_6h","isActive":true}
+```
+
+### PATCH /backoffice/crawler/jobs/{{crawlerJobId}}
+
+**Update Job**
+
+Partial update. Schema: updateCrawlerJobSchema.
+
+- auth: Bearer {{accessToken}}
+
+```json
+{"isActive":false}
+```
+
+### POST /backoffice/crawler/jobs/{{crawlerJobId}}/run
+
+**Trigger Job (manual run)**
+
+Starts the crawler immediately. Returns {runId}. 500 if job is already running.
+
+- auth: Bearer {{accessToken}}
+
+### GET /backoffice/crawler/jobs/{{crawlerJobId}}/runs?skip=0&take=10
+
+**List Runs**
+
+Paginated run history for a job. Returns {items, total, skip, take}.
+
+- auth: Bearer {{accessToken}}
+- query:
+  - `skip=0`
+  - `take=10`
+
+### DELETE /backoffice/crawler/jobs/{{crawlerJobId}}
+
+**Delete Job**
+
+Deletes a crawler job (204).
+
+- auth: Bearer {{accessToken}}

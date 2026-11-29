@@ -27,6 +27,7 @@ import {
   Search,
   BarChart3,
   Calculator,
+  Bot,
   type LucideIcon,
 } from "lucide-react";
 import type { BadgeKey } from "@/lib/api/backoffice/badges";
@@ -80,5 +81,6 @@ export const navItems: NavItem[] = [
   { title: "خبرنامه", href: "/newsletter", icon: Send, section: "محتوا", badge: "newsletter" },
 
   { title: "گزارش‌ها", href: "/reports", icon: BarChart3, section: "سیستم" },
+  { title: "کرالر موجودی", href: "/crawler", icon: Bot, section: "سیستم" },
   { title: "تنظیمات", href: "/settings", icon: Settings, section: "سیستم" },
 ];
