@@ -50,5 +50,5 @@ export const crawlerApi = {
   triggerJob: (id: string): Promise<{ runId: string }> =>
     api.post(`/backoffice/crawler/jobs/${id}/run`, {}),
   listRuns: (jobId: string, params?: { skip?: number; take?: number }): Promise<Paginated<CrawlerRun>> =>
-    api.get(`/backoffice/crawler/jobs/${jobId}/runs`, params),
+    api.get(`/backoffice/crawler/jobs/${jobId}/runs`, { query: params }),
 };

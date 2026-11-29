@@ -2,8 +2,8 @@
 
 import { fail, type ActionResult } from "@/lib/forms";
 import { revalidatePath } from "next/cache";
-import { crawlerApi } from "@/lib/api";
-import type { CreateCrawlerJobInput, UpdateCrawlerJobInput } from "@/lib/api";
+import { crawlerApi } from "@/lib/api/backoffice/crawler";
+import type { CreateCrawlerJobInput, UpdateCrawlerJobInput } from "@/lib/api/backoffice/crawler";
 
 export async function createJobAction(
   input: CreateCrawlerJobInput,
