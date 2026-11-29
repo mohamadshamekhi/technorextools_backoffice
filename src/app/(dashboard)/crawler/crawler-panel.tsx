@@ -4,8 +4,8 @@ import { useState, useTransition } from "react";
 import { Play, Trash2, PlusCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
-import type { CrawlerJob, CrawlerRun, CrawlerJobSchedule, CreateCrawlerJobInput } from "@/lib/api";
-import { SCHEDULE_LABELS } from "@/lib/api";
+import type { CrawlerJob, CrawlerRun, CrawlerJobSchedule, CreateCrawlerJobInput } from "@/lib/api/backoffice/crawler";
+import { SCHEDULE_LABELS } from "@/lib/api/backoffice/crawler";
 import { formatDate } from "@/lib/format";
 import {
   createJobAction,
