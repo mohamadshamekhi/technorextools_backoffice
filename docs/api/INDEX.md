@@ -11,7 +11,7 @@
 - `POST /auth/logout` — Logout
 - `PATCH /auth/me` — Update Profile
 
-## Backoffice — `backoffice.md` (121)
+## Backoffice — `backoffice.md` (123)
 
 - `GET {{baseUrl}}/api/v1/backoffice/badges` — Badge counts
 - `POST {{baseUrl}}/api/v1/backoffice/badges/newsletter/seen` — Mark section seen
@@ -49,6 +49,8 @@
 - `PUT /backoffice/products/{{productId}}/related` — Replace Related
 - `POST /backoffice/products/{{productId}}/variants` — Create Variant
 - `PATCH /backoffice/products/{{productId}}/variants/{{variantId}}` — Update Variant
+- `POST /backoffice/products/bulk-price-update` — Bulk Price Update
+- `GET /backoffice/products/{{productId}}/price-history?skip=0&take=20` — Product Price History
 - `GET /backoffice/inventory/variants?skip=0&take=20&productId={{productId}}&categoryId={{categoryId}}&brandId={{brandId}}&search&lowStock` — List Variants
 - `PATCH /backoffice/inventory/variants/{{inventoryVariantId}}` — Update Variant Stock/Price
 - `PUT /backoffice/inventory/variants/{{inventoryVariantId}}/price-tiers` — Replace Price Tiers

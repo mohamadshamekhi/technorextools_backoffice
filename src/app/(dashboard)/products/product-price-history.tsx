@@ -29,6 +29,7 @@ function Delta({ from, to }: { from: number | null; to: number | null }) {
 /** قیمت خالیِ واریانت یعنی «از قیمت پایه‌ی محصول پیروی می‌کند» */
 function priceText(l: PriceLogEntry, value: number | null): string {
   if (value == null && l.field === "priceOverride") return "طبق قیمت پایه";
+  if (value == null && l.field === "costPrice") return "ثبت نشده";
   return formatToman(value);
 }
 
@@ -45,7 +46,7 @@ const columns: Column<PriceLogEntry>[] = [
     cell: (l) =>
       l.variantId ? (
         <div>
-          <span>واریانت</span>
+          <span className="whitespace-nowrap">{l.field === "costPrice" ? "قیمت خرید" : "قیمت فروش"}</span>
           {l.sku && (
             <span dir="ltr" className="ms-2 whitespace-nowrap font-mono text-xs text-muted">
               {l.sku}
@@ -112,7 +113,7 @@ export function ProductPriceHistory({
   return (
     <div>
       <p className="mb-3 text-sm text-muted">
-        هر تغییر قیمت پایه یا قیمت واریانت‌ها، با زمان، منبع و کاربر ثبت می‌شود.
+        هر تغییر قیمت پایه، قیمت فروش یا قیمت خرید واریانت‌ها، با زمان، منبع و کاربر ثبت می‌شود.
         {total > entries.length &&
           ` ${formatNumber(entries.length)} تغییر آخر از ${formatNumber(total)} نمایش داده شده است.`}
       </p>

@@ -426,6 +426,36 @@ Perm: `users.manage`. Body: `updateUserSchema` (partial). `roleId` assigns a rol
 }
 ```
 
+### POST /backoffice/products/bulk-price-update
+
+**Bulk Price Update**
+
+`bulkUpdatePriceSchema`. Perm: products.manage. Exactly one scope: `brandId` (one brand), `brandIds` (one or more brands — products of any of them), `categoryId`, or `productIds`. `mode: fixed|percent`, `direction: increase|decrease`, `value > 0` (percent decrease ≤ 100). Moves every matched product's `basePrice` and every set variant `priceOverride`; each change is written to the price history. → `{ matchedProducts, updatedVariants }`; 404 if nothing matches.
+
+- auth: Bearer {{accessToken}}
+
+```json
+{
+  "brandIds": [
+    "{{brandId}}"
+  ],
+  "mode": "percent",
+  "direction": "increase",
+  "value": 10
+}
+```
+
+### GET /backoffice/products/{{productId}}/price-history?skip=0&take=20
+
+**Product Price History**
+
+`priceHistoryQuerySchema`. Perm: products.manage. Newest first → `{ items, total, skip, take }`, item = PriceLogView `{ id, createdAt, variantId (null = product basePrice), sku, field: basePrice|priceOverride, oldValue, newValue (Toman, null = unset), source: admin_product|admin_inventory|admin_variant|bulk_update|crawler, sourceLabel, auto (written by single-variant sync), actor: { id, name } | null, crawlerRunId }`. 404 if the product is missing.
+
+- auth: Bearer {{accessToken}}
+- query:
+  - `skip=0`
+  - `take=20`
+
 ## Inventory
 
 ### GET /backoffice/inventory/variants?skip=0&take=20&productId={{productId}}&categoryId={{categoryId}}&brandId={{brandId}}&search&lowStock

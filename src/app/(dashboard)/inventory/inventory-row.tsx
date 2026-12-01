@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { Check, Loader2, ChevronDown, Plus, Trash2 } from "lucide-react";
 import { TextInput } from "@/components/ui/form-controls";
+import { formatNumber } from "@/lib/format";
 import { updateVariantAction, replacePriceTiersAction } from "./actions";
 import { clearFieldError, fieldError, type ActionResult } from "@/lib/forms";
 import type {
@@ -10,13 +11,14 @@ import type {
   PriceTier,
 } from "@/lib/api/backoffice/inventory";
 
-/** یک ردیف قابل ویرایش انبار: موجودی، قیمت جایگزین و لایه‌های قیمت عمده. */
+/** یک ردیف قابل ویرایش انبار: موجودی، قیمت فروش، قیمت خرید و لایه‌های قیمت عمده. */
 export function InventoryRow({ variant }: { variant: InventoryVariant }) {
   const [isPending, startTransition] = useTransition();
   const [stock, setStock] = useState(String(variant.stockQty));
   const [price, setPrice] = useState(
     variant.priceOverride != null ? String(variant.priceOverride) : "",
   );
+  const [cost, setCost] = useState(variant.costPrice != null ? String(variant.costPrice) : "");
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<ActionResult | null>(null);
   const [open, setOpen] = useState(false);
@@ -27,8 +29,14 @@ export function InventoryRow({ variant }: { variant: InventoryVariant }) {
 
   const dirty =
     stock !== String(variant.stockQty) ||
-    price !==
-      (variant.priceOverride != null ? String(variant.priceOverride) : "");
+    price !== (variant.priceOverride != null ? String(variant.priceOverride) : "") ||
+    cost !== (variant.costPrice != null ? String(variant.costPrice) : "");
+
+  // سود هر واحد: قیمت فروش مؤثر (جایگزین یا پایه) منهای قیمت خرید
+  const salePrice = price.trim() ? Number(price) : variant.productBasePrice;
+  const costNum = cost.trim() ? Number(cost) : null;
+  const profit = costNum != null && Number.isFinite(costNum) ? salePrice - costNum : null;
+  const margin = profit != null && salePrice > 0 ? Math.round((profit / salePrice) * 1000) / 10 : null;
 
   function save() {
     setError(null);
@@ -37,6 +45,7 @@ export function InventoryRow({ variant }: { variant: InventoryVariant }) {
       const res = await updateVariantAction(variant.id, {
         stockQty: Number(stock) || 0,
         priceOverride: price.trim() ? Number(price) : null,
+        costPrice: cost.trim() ? Number(cost) : null,
       });
       if (res.ok) setSaved(true);
       else setError(res);
@@ -84,7 +93,7 @@ export function InventoryRow({ variant }: { variant: InventoryVariant }) {
         <td className="px-4 py-3">
           <div className="w-36 space-y-1">
             <TextInput
-              aria-label="قیمت جایگزین"
+              aria-label="قیمت فروش"
               type="number"
               dir="ltr"
               min={0}
@@ -98,6 +107,33 @@ export function InventoryRow({ variant }: { variant: InventoryVariant }) {
               <p role="alert" className="text-xs text-danger">
                 {fieldError(error, "priceOverride")}
               </p>
+            )}
+          </div>
+        </td>
+        <td className="px-4 py-3">
+          <div className="w-36 space-y-1">
+            <TextInput
+              aria-label="قیمت خرید"
+              type="number"
+              dir="ltr"
+              min={0}
+              placeholder="ثبت نشده"
+              value={cost}
+              onChange={(e) => { setCost(e.target.value); clearError("costPrice"); }}
+              aria-invalid={Boolean(fieldError(error, "costPrice")) || undefined}
+              className={`w-36 ${fieldError(error, "costPrice") ? "border-danger" : ""}`}
+            />
+            {fieldError(error, "costPrice") ? (
+              <p role="alert" className="text-xs text-danger">
+                {fieldError(error, "costPrice")}
+              </p>
+            ) : (
+              profit != null && (
+                <p className={`text-xs ${profit < 0 ? "text-danger" : "text-success"}`}>
+                  {profit < 0 ? "زیان" : "سود"}: {formatNumber(Math.abs(profit))}
+                  {margin != null && ` (${formatNumber(Math.abs(margin))}٪)`}
+                </p>
+              )
             )}
           </div>
         </td>
@@ -119,7 +155,7 @@ export function InventoryRow({ variant }: { variant: InventoryVariant }) {
             {saved && !dirty && (
               <span className="text-xs text-success">ذخیره شد</span>
             )}
-            {error && !error.ok && !fieldError(error, "stockQty") && !fieldError(error, "priceOverride") && (
+            {error && !error.ok && !fieldError(error, "stockQty") && !fieldError(error, "priceOverride") && !fieldError(error, "costPrice") && (
               <span className="text-xs text-danger">{error.message}</span>
             )}
           </div>
@@ -127,7 +163,7 @@ export function InventoryRow({ variant }: { variant: InventoryVariant }) {
       </tr>
       {open && (
         <tr className="border-b bg-background/50 last:border-0">
-          <td colSpan={4} className="px-4 py-4">
+          <td colSpan={5} className="px-4 py-4">
             <PriceTiersEditor
               variantId={variant.id}
               initial={variant.priceTiers}
@@ -169,7 +205,7 @@ function PriceTiersEditor({
       <div>
         <p className="text-sm font-medium">لایه‌های قیمت عمده</p>
         <p className="text-xs text-muted">
-          برای خرید عمده، از یک تعداد مشخص به بالا قیمت واحد متفاوتی اعمال کنید؛ مثلاً از ۱۰ عدد به بالا هر واحد ۱۴٬۷۰۰٬۰۰۰ ریال.
+          برای خرید عمده، از یک تعداد مشخص به بالا قیمت واحد متفاوتی اعمال کنید؛ مثلاً از ۱۰ عدد به بالا هر واحد ۱٬۴۷۰٬۰۰۰ تومان.
         </p>
       </div>
       {rows.length === 0 && (
@@ -190,7 +226,7 @@ function PriceTiersEditor({
             />
           </label>
           <label className="flex flex-col gap-1 text-xs text-muted">
-            قیمت واحد (ریال)
+            قیمت واحد (تومان)
             <TextInput
               type="number"
               dir="ltr"
