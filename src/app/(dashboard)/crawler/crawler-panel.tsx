@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Play, Trash2, PlusCircle, ChevronDown, ChevronUp } from "lucide-react";
+import Link from "next/link";
+import { Play, Trash2, PlusCircle, ChevronDown, ChevronUp, ChevronLeft } from "lucide-react";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
 import type { CrawlerJob, CrawlerRun, CrawlerJobSchedule, CreateCrawlerJobInput } from "@/lib/api/backoffice/crawler-status";
@@ -41,6 +42,7 @@ function RunRow({ run }: { run: CrawlerRun }) {
         <div className="flex items-center gap-4 text-muted text-xs">
           <span>بررسی: {run.checkedCount}</span>
           <span>آپدیت: {run.updatedCount}</span>
+          {run.notFoundCount > 0 && <span>پیدا نشده: {run.notFoundCount}</span>}
           {run.errorCount > 0 && (
             <button
               type="button"
@@ -52,6 +54,13 @@ function RunRow({ run }: { run: CrawlerRun }) {
               {open ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
             </button>
           )}
+          <Link
+            href={`/crawler/runs/${run.id}`}
+            className="flex items-center gap-0.5 rounded-md px-2 py-1 font-medium text-primary hover:bg-primary-surface"
+          >
+            جزئیات
+            <ChevronLeft className="size-3.5" aria-hidden />
+          </Link>
         </div>
       </div>
       {open && run.errors && run.errors.length > 0 && (

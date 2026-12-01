@@ -3,11 +3,20 @@ export type {
   CrawlerJobSchedule,
   CrawlerJob,
   CrawlerRun,
+  CrawlerRunDetail,
+  CrawlerChange,
+  CrawlerNotFound,
   CreateCrawlerJobInput,
   UpdateCrawlerJobInput,
 } from "./crawler-status";
 export { SCHEDULE_LABELS } from "./crawler-status";
-import type { CrawlerJob, CrawlerRun, CreateCrawlerJobInput, UpdateCrawlerJobInput } from "./crawler-status";
+import type {
+  CrawlerJob,
+  CrawlerRun,
+  CrawlerRunDetail,
+  CreateCrawlerJobInput,
+  UpdateCrawlerJobInput,
+} from "./crawler-status";
 
 export const crawlerApi = {
   listJobs: (): Promise<CrawlerJob[]> => api.get("/backoffice/crawler/jobs"),
@@ -20,4 +29,6 @@ export const crawlerApi = {
     api.post(`/backoffice/crawler/jobs/${id}/run`, {}),
   listRuns: (jobId: string, params?: { skip?: number; take?: number }): Promise<Paginated<CrawlerRun>> =>
     api.get(`/backoffice/crawler/jobs/${jobId}/runs`, { query: params }),
+  getRun: (runId: string): Promise<CrawlerRunDetail> =>
+    api.get(`/backoffice/crawler/runs/${runId}`),
 };

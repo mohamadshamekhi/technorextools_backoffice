@@ -11,7 +11,7 @@
 - `POST /auth/logout` — Logout
 - `PATCH /auth/me` — Update Profile
 
-## Backoffice — `backoffice.md` (120)
+## Backoffice — `backoffice.md` (121)
 
 - `GET {{baseUrl}}/api/v1/backoffice/badges` — Badge counts
 - `POST {{baseUrl}}/api/v1/backoffice/badges/newsletter/seen` — Mark section seen
@@ -132,6 +132,7 @@
 - `PATCH /backoffice/crawler/jobs/{{crawlerJobId}}` — Update Job
 - `POST /backoffice/crawler/jobs/{{crawlerJobId}}/run` — Trigger Job (manual run)
 - `GET /backoffice/crawler/jobs/{{crawlerJobId}}/runs?skip=0&take=10` — List Runs
+- `GET /backoffice/crawler/runs/{{crawlerRunId}}` — Get Run Detail
 - `DELETE /backoffice/crawler/jobs/{{crawlerJobId}}` — Delete Job
 
 ## Storefront — `storefront.md` (50)

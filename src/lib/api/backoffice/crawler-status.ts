@@ -33,7 +33,33 @@ export type CrawlerRun = {
   checkedCount: number;
   updatedCount: number;
   errorCount: number;
+  /** SKUهای سایت مبدأ که در کاتالوگ ما واریانتی ندارند */
+  notFoundCount: number;
+  unchangedCount: number;
+  /** مدت اجرا به میلی‌ثانیه؛ تا پایان اجرا null */
+  durationMs: number | null;
   errors: Array<{ sku: string; error: string }> | null;
+};
+
+/** یک ردیفِ واقعاً تغییرکرده در یک اجرا (قیمت مؤثر = override یا قیمت پایه) */
+export type CrawlerChange = {
+  sku: string;
+  variantId: string;
+  productId: string;
+  productTitle: string;
+  sourceUrl: string | null;
+  oldPrice: number;
+  newPrice: number;
+  oldStockQty: number;
+  newStockQty: number;
+};
+
+export type CrawlerNotFound = { sku: string; name: string | null; sourceUrl: string | null };
+
+export type CrawlerRunDetail = CrawlerRun & {
+  jobName: string;
+  changes: CrawlerChange[];
+  notFound: CrawlerNotFound[];
 };
 
 export type CreateCrawlerJobInput = {
