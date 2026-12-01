@@ -25,9 +25,13 @@ const columns: Column<BackofficeProduct>[] = [
   { key: "category", header: "دسته", cell: (p) => p.category?.title ?? "—" },
   {
     key: "price",
-    header: "قیمت پایه",
+    header: "قیمت",
     className: "text-end tabular-nums",
-    cell: (p) => formatToman(p.basePrice),
+    cell: (p) => {
+      const min = p.minPrice ?? p.basePrice;
+      const max = p.maxPrice ?? p.basePrice;
+      return min === max ? formatToman(min) : `${formatToman(min)} تا ${formatToman(max)}`;
+    },
   },
   {
     key: "status",
