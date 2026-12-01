@@ -69,19 +69,20 @@ export default async function InventoryPage({
       </div>
 
       <div className="overflow-x-auto rounded-xl border bg-surface">
-        <table className="w-full min-w-[40rem] text-sm">
+        <table className="w-full min-w-[52rem] text-sm">
           <thead>
             <tr className="border-b text-muted">
               <th className="px-4 py-3 text-start font-medium">محصول</th>
               <th className="px-4 py-3 text-start font-medium">موجودی</th>
-              <th className="px-4 py-3 text-start font-medium">قیمت جایگزین</th>
+              <th className="px-4 py-3 text-start font-medium">قیمت فروش</th>
+              <th className="px-4 py-3 text-start font-medium">قیمت خرید</th>
               <th className="px-4 py-3 text-start font-medium">اقدام</th>
             </tr>
           </thead>
           <tbody>
             {items.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-4 py-12 text-center text-muted">
+                <td colSpan={5} className="px-4 py-12 text-center text-muted">
                   تنوعی یافت نشد.
                 </td>
               </tr>

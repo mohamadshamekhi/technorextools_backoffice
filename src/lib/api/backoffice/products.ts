@@ -149,9 +149,11 @@ export const update = (productId: string, input: UpdateProductInput) =>
 export const remove = (productId: string) =>
   api.delete<void>(`/backoffice/products/${productId}`);
 
-/** بدنه‌ی POST /backoffice/products/bulk-price-update — دقیقاً یکی از brandId/categoryId/productIds باید ست شود */
+/** بدنه‌ی POST /backoffice/products/bulk-price-update — دقیقاً یکی از brandId/brandIds/categoryId/productIds باید ست شود */
 export type BulkPriceUpdateInput = {
   brandId?: string;
+  /** یک یا چند برند — محصولات هر کدام از آن‌ها */
+  brandIds?: string[];
   categoryId?: string;
   productIds?: string[];
   mode: "fixed" | "percent";
@@ -330,7 +332,8 @@ export type PriceLogEntry = {
   /** null = قیمت پایه‌ی خود محصول */
   variantId: string | null;
   sku: string | null;
-  field: "basePrice" | "priceOverride";
+  /** costPrice = قیمت خرید */
+  field: "basePrice" | "priceOverride" | "costPrice";
   oldValue: number | null;
   newValue: number | null;
   source: "admin_product" | "admin_inventory" | "admin_variant" | "bulk_update" | "crawler";

@@ -9,6 +9,7 @@ import {
   FormMessage,
 } from "@/components/ui/form-controls";
 import { SearchableSelect } from "@/components/ui/searchable-select";
+import { MultiPicker } from "@/components/ui/multi-picker";
 import type { RefOption } from "../product-form";
 import {
   bulkPriceUpdateAction,
@@ -36,7 +37,7 @@ export function BulkPriceUpdateForm({
 }) {
   const router = useRouter();
   const [scopeType, setScopeType] = useState<ScopeType>("brand");
-  const [brandId, setBrandId] = useState("");
+  const [brandIds, setBrandIds] = useState<string[]>([]);
   const [categoryId, setCategoryId] = useState("");
   const [selectedProducts, setSelectedProducts] = useState<RefOption[]>([]);
   const [productQuery, setProductQuery] = useState("");
@@ -78,13 +79,13 @@ export function BulkPriceUpdateForm({
   const visibleProductResults = productQuery.trim() && scopeType === "products" ? productResults : [];
 
   const scope: BulkPriceScopeInput | null = useMemo(() => {
-    if (scopeType === "brand") return brandId ? { type: "brand", brandId } : null;
+    if (scopeType === "brand") return brandIds.length ? { type: "brand", brandIds } : null;
     if (scopeType === "category")
       return categoryId ? { type: "category", categoryId } : null;
     return selectedProducts.length
       ? { type: "products", productIds: selectedProducts.map((p) => p.id) }
       : null;
-  }, [scopeType, brandId, categoryId, selectedProducts]);
+  }, [scopeType, brandIds, categoryId, selectedProducts]);
 
   const numericValue = Number(value);
   const valueValid = value.trim() !== "" && Number.isFinite(numericValue) && numericValue > 0;
@@ -92,7 +93,11 @@ export function BulkPriceUpdateForm({
   const canSubmit = scope !== null && valueValid && !percentDecreaseTooLarge;
 
   function scopeLabel(): string {
-    if (scopeType === "brand") return brands.find((b) => b.id === brandId)?.title ?? "";
+    if (scopeType === "brand") {
+      if (brands.length > 1 && brandIds.length === brands.length) return "همه‌ی برندها";
+      if (brandIds.length > 3) return `${toPersianDigits(brandIds.length)} برند`;
+      return brandIds.map((id) => brands.find((b) => b.id === id)?.title ?? id).join("، ");
+    }
     if (scopeType === "category") return categories.find((c) => c.id === categoryId)?.title ?? "";
     return `${selectedProducts.length} محصول انتخاب‌شده`;
   }
@@ -178,13 +183,38 @@ export function BulkPriceUpdateForm({
         </div>
 
         {scopeType === "brand" && (
-          <SearchableSelect
-            ariaLabel="برند"
-            placeholder="یک برند انتخاب کنید"
-            options={brands.map((b) => ({ value: b.id, label: b.title }))}
-            value={brandId}
-            onChange={setBrandId}
-          />
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm text-muted">یک یا چند برند انتخاب کنید.</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setBrandIds(brands.map((b) => b.id))}
+                  disabled={brandIds.length === brands.length}
+                  className="rounded-lg border px-3 py-1.5 text-sm font-medium text-primary hover:bg-primary-surface disabled:opacity-50"
+                >
+                  همه‌ی برندها
+                </button>
+                {brandIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setBrandIds([])}
+                    className="rounded-lg border px-3 py-1.5 text-sm text-muted hover:text-foreground"
+                  >
+                    پاک کردن
+                  </button>
+                )}
+              </div>
+            </div>
+            <MultiPicker
+              ariaLabel="برند"
+              placeholder="افزودن برند"
+              options={brands.map((b) => ({ value: b.id, label: b.title }))}
+              selected={brandIds}
+              onChange={setBrandIds}
+              emptyLabel="هنوز برندی انتخاب نشده است."
+            />
+          </div>
         )}
 
         {scopeType === "category" && (

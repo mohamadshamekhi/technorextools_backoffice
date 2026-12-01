@@ -63,7 +63,7 @@ export async function deleteProductAction(
 
 /** دامنه‌ی هدف تغییر قیمت گروهی — دقیقاً یکی از سه حالت */
 export type BulkPriceScopeInput =
-  | { type: "brand"; brandId: string }
+  | { type: "brand"; brandIds: string[] }
   | { type: "category"; categoryId: string }
   | { type: "products"; productIds: string[] };
 
@@ -75,11 +75,14 @@ export async function previewBulkPriceScopeAction(
     return { ok: true, data: { count: scope.productIds.length } };
   }
   try {
-    const { total } = await productsApi.list({
-      take: 1,
-      brandId: scope.type === "brand" ? scope.brandId : undefined,
-      categoryId: scope.type === "category" ? scope.categoryId : undefined,
-    });
+    if (scope.type === "brand") {
+      // هر محصول حداکثر یک برند دارد، پس جمع شمارش برندها همان تعداد کل است
+      const pages = await Promise.all(
+        scope.brandIds.map((brandId) => productsApi.list({ take: 1, brandId })),
+      );
+      return { ok: true, data: { count: pages.reduce((sum, p) => sum + p.total, 0) } };
+    }
+    const { total } = await productsApi.list({ take: 1, categoryId: scope.categoryId });
     return { ok: true, data: { count: total } };
   } catch (error) {
     return fail(error, "شمارش محصولات مطابق ناموفق بود.");
@@ -114,12 +117,15 @@ export async function bulkPriceUpdateAction(
   if (scope.type === "products" && scope.productIds.length === 0) {
     return invalid({ scope: "حداقل یک محصول انتخاب کنید." });
   }
+  if (scope.type === "brand" && scope.brandIds.length === 0) {
+    return invalid({ scope: "حداقل یک برند انتخاب کنید." });
+  }
 
   const input: BulkPriceUpdateInput = {
     mode,
     direction,
     value,
-    brandId: scope.type === "brand" ? scope.brandId : undefined,
+    brandIds: scope.type === "brand" ? scope.brandIds : undefined,
     categoryId: scope.type === "category" ? scope.categoryId : undefined,
     productIds: scope.type === "products" ? scope.productIds : undefined,
   };
