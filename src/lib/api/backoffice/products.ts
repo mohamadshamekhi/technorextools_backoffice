@@ -31,6 +31,9 @@ export type BackofficeProduct = {
   shortDesc: string | null;
   description: string | null;
   basePrice: number;
+  /** کمینه/بیشینه‌ی قیمت مؤثر واریانت‌های فعال (override یا قیمت پایه) — فقط در لیست. */
+  minPrice?: number;
+  maxPrice?: number;
   category: ProductRef | null;
   brand: ProductRef | null;
   isActive: boolean;

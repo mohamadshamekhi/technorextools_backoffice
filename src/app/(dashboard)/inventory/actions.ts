@@ -16,6 +16,8 @@ export async function updateVariantAction(
     await inventoryApi.update(id, input);
     revalidatePath("/inventory");
     revalidatePath(`/inventory/${id}`);
+    // قیمت پایه‌ی محصولِ تک‌واریانتی هم عوض می‌شود
+    revalidatePath("/products", "layout");
     return { ok: true };
   } catch (error) {
     return fail(error, "ذخیره موجودی/قیمت ناموفق بود.");

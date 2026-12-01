@@ -1317,6 +1317,14 @@ Paginated run history for a job. Returns {items, total, skip, take}.
   - `skip=0`
   - `take=10`
 
+### GET /backoffice/crawler/runs/{{crawlerRunId}}
+
+**Get Run Detail**
+
+`runIdParamSchema`. Perm: crawler.manage. Returns CrawlerRunDetailView = CrawlerRunView + `{ jobName, changes: [{ sku, variantId, productId, productTitle, sourceUrl, oldPrice, newPrice, oldStockQty, newStockQty }], notFound: [{ sku, name, sourceUrl }] }`. Runs recorded before this field existed return empty arrays. 404 if the run is missing.
+
+- auth: Bearer {{accessToken}}
+
 ### DELETE /backoffice/crawler/jobs/{{crawlerJobId}}
 
 **Delete Job**
