@@ -16,6 +16,7 @@ import { ProductParts } from "../product-parts";
 import { ProductHighlights } from "../product-highlights";
 import { ProductHotspots } from "../product-hotspots";
 import { ProductDocuments } from "../product-documents";
+import { ProductPriceHistory } from "../product-price-history";
 import { loadProductRefs } from "../product-refs";
 import { deleteProductAction } from "../actions";
 import type { BackofficeProduct, ProductVariant } from "@/lib/api/backoffice/products";
@@ -55,6 +56,7 @@ export default async function ProductDetailPage({
     allMedia,
     allSpareParts,
     documents,
+    priceLog,
   ] = await Promise.all([
     resolveImages(product, productId),
     resolveVariants(product, productId),
@@ -65,6 +67,7 @@ export default async function ProductDetailPage({
     sparePartsApi.list({ take: 100 }).catch(() => []),
     // اگر پاسخ جزئیات محصول اسناد را نداشت، از endpoint اختصاصی می‌خوانیم
     product.documents ?? productsApi.listDocuments(productId).catch(() => []),
+    productsApi.priceHistory(productId, { take: 100 }).catch(() => ({ items: [], total: 0 })),
   ]);
   const catalogFile = allMedia.find((m) => m.purpose === "DATASHEET") ?? null;
   const modelFile = allMedia.find((m) => m.purpose === "MODEL_3D") ?? null;
@@ -175,6 +178,11 @@ export default async function ProductDetailPage({
               content: (
                 <ProductDocuments productId={productId} initialDocuments={documents} />
               ),
+            },
+            {
+              id: "price-history",
+              label: "تاریخچه قیمت",
+              content: <ProductPriceHistory entries={priceLog.items} total={priceLog.total} />,
             },
           ]}
         />

@@ -322,3 +322,27 @@ export const removeDocument = (productId: string, documentId: string) =>
   api.delete<void>(
     `/backoffice/products/${productId}/documents/${documentId}`,
   );
+
+/** یک ردیف تاریخچه‌ی قیمت — مقادیر به تومان؛ null یعنی مقدار تعیین‌نشده */
+export type PriceLogEntry = {
+  id: string;
+  createdAt: string;
+  /** null = قیمت پایه‌ی خود محصول */
+  variantId: string | null;
+  sku: string | null;
+  field: "basePrice" | "priceOverride";
+  oldValue: number | null;
+  newValue: number | null;
+  source: "admin_product" | "admin_inventory" | "admin_variant" | "bulk_update" | "crawler";
+  sourceLabel: string;
+  /** ثبت‌شده توسط هماهنگ‌سازی خودکار محصول تک‌واریانتی */
+  auto: boolean;
+  actor: { id: string; name: string | null } | null;
+  crawlerRunId: string | null;
+};
+
+/** GET /backoffice/products/{id}/price-history — جدیدترین اول */
+export const priceHistory = (productId: string, params?: { skip?: number; take?: number }) =>
+  api.get<Paginated<PriceLogEntry>>(`/backoffice/products/${productId}/price-history`, {
+    query: params,
+  });
