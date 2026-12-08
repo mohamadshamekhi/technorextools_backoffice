@@ -316,6 +316,8 @@ Perm: `users.manage`. Body: `updateUserSchema` (partial). `roleId` assigns a rol
 
 **List Products**
 
+Optional `sort` (price_asc|price_desc, effective price) and `noPrice=true` (effective price ≤ 0) — ranked in memory over the filtered set.
+
 - auth: (inherits collection default: Bearer {{accessToken}})
 - query:
   - `skip=0`
@@ -461,6 +463,8 @@ Perm: `users.manage`. Body: `updateUserSchema` (partial). `roleId` assigns a rol
 ### GET /backoffice/inventory/variants?skip=0&take=20&productId={{productId}}&categoryId={{categoryId}}&brandId={{brandId}}&search&lowStock
 
 **List Variants**
+
+Optional `sort` (price_asc|price_desc, effective price) and `noPrice=true` (effective price ≤ 0) — ranked in memory over the filtered set.
 
 - auth: (inherits collection default: Bearer {{accessToken}})
 - query:
