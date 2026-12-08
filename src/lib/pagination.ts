@@ -21,3 +21,11 @@ function toInt(value: string | string[] | undefined, fallback: number): number {
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
+
+/** `?sort=` نامعتبر را نادیده می‌گیرد تا بک‌اند خطای ۴۰۰ ندهد. */
+export function parsePriceSort(
+  value: string | string[] | undefined,
+): "price_asc" | "price_desc" | undefined {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return raw === "price_asc" || raw === "price_desc" ? raw : undefined;
+}

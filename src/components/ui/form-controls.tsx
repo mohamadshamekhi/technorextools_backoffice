@@ -6,6 +6,7 @@ import type {
 } from "react";
 import { Loader2 } from "lucide-react";
 import type { FieldErrors } from "@/lib/forms";
+import { JalaliDateInput } from "@/components/ui/jalali-date-input";
 
 /**
  * کنترل‌های فرم با ظاهر یکدست. صرفاً markup استایل‌خورده‌اند؛
@@ -74,6 +75,46 @@ type FieldErrorProps = {
 };
 
 /** ترکیب Field + TextInput با اتصال خودکار به خطای فیلدی — برای اکثر ورودی‌های متنی از این استفاده کنید */
+/** فیلد تاریخ با تقویم شمسی؛ `value`/`onChange` میلادی `YYYY-MM-DD` (همان قرارداد `TextField`). */
+export function DateField({
+  label,
+  name,
+  hint,
+  value,
+  onChange,
+  errors,
+  onErrorClear,
+  required,
+  min,
+  max,
+}: {
+  label: string;
+  name: string;
+  hint?: string;
+  value: string;
+  onChange: (value: string) => void;
+  required?: boolean;
+  min?: string;
+  max?: string;
+} & FieldErrorProps) {
+  return (
+    <Field label={label} htmlFor={name} hint={hint} error={errors?.[name]}>
+      <JalaliDateInput
+        id={name}
+        name={name}
+        value={value}
+        required={required}
+        min={min}
+        max={max}
+        onChange={(v) => {
+          onChange(v);
+          onErrorClear?.(name);
+        }}
+      />
+    </Field>
+  );
+}
+
 export function TextField({
   label,
   name,

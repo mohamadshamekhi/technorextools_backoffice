@@ -1,5 +1,6 @@
 import { api, type Paginated } from "../http";
 import type { ListQuery } from "./common";
+import type { PriceSort } from "./products";
 
 /** انبار و موجودی — docs/api/backoffice.md § Inventory. Perm: `inventory.manage`. */
 
@@ -30,6 +31,10 @@ export type ListInventoryQuery = ListQuery & {
   brandId?: string;
   search?: string;
   lowStock?: boolean;
+  /** مرتب‌سازی بر اساس قیمت مؤثر؛ نبود = ترتیب پیش‌فرض */
+  sort?: PriceSort;
+  /** فقط مواردی که قیمت مؤثرشان ۰ است */
+  noPrice?: boolean;
 };
 
 export type UpdateInventoryVariantInput = {

@@ -9,7 +9,7 @@ import { RowActionsMenu } from "@/components/ui/row-actions-menu";
 import { Plus, Percent } from "lucide-react";
 import { productsApi, guarded } from "@/lib/api";
 import type { BackofficeProduct } from "@/lib/api/backoffice/products";
-import { parsePageParams } from "@/lib/pagination";
+import { parsePageParams, parsePriceSort } from "@/lib/pagination";
 import { formatToman } from "@/lib/format";
 import { deleteProductAction } from "./actions";
 import { loadProductRefs } from "./product-refs";
@@ -74,9 +74,13 @@ export default async function ProductsPage({
   const brandId = typeof sp.brandId === "string" ? sp.brandId : undefined;
   const isActive =
     sp.isActive === "true" ? true : sp.isActive === "false" ? false : undefined;
+  const sort = parsePriceSort(sp.sort);
+  const noPrice = sp.noPrice === "true" || undefined;
 
   const [{ items, total }, { brands, categories }] = await Promise.all([
-    guarded(productsApi.list({ skip, take, search, categoryId, brandId, isActive })),
+    guarded(
+      productsApi.list({ skip, take, search, categoryId, brandId, isActive, sort, noPrice }),
+    ),
     loadProductRefs(),
   ]);
 
@@ -93,7 +97,8 @@ export default async function ProductsPage({
               basePath="/products"
               categories={categories}
               brands={brands}
-              showStatus
+              statuses={["active", "draft", "no_price"]}
+              defaultSortLabel="جدیدترین"
             />
             <LinkButton href="/products/bulk-price-update" variant="ghost">
               <Percent className="size-4" />

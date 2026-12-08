@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   TextField,
+  DateField,
   SubmitButton,
   FormMessage,
 } from "@/components/ui/form-controls";
@@ -79,21 +80,18 @@ export function IssueWarrantyForm({ orderId }: { orderId: string }) {
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField
-          label="تاریخ شروع (YYYY-MM-DD)"
+        <DateField
+          label="تاریخ شروع"
           name="startsAt"
-          type="date"
-          dir="ltr"
           value={startsAt}
           onChange={setStartsAt}
           errors={errors}
           onErrorClear={clearError}
         />
-        <TextField
-          label="تاریخ پایان (YYYY-MM-DD)"
+        <DateField
+          label="تاریخ پایان"
           name="endsAt"
-          type="date"
-          dir="ltr"
+          min={startsAt || undefined}
           value={endsAt}
           onChange={setEndsAt}
           errors={errors}

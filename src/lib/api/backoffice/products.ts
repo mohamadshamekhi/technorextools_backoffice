@@ -70,6 +70,9 @@ export type ProductPart = {
   hotspot?: ProductPartHotspot | null;
 };
 
+/** مرتب‌سازی قیمت در لیست‌های ادمین (محصولات، انبار) */
+export type PriceSort = "price_asc" | "price_desc";
+
 export type ListProductsQuery = ListQuery & {
   search?: string;
   categoryId?: string;
@@ -77,6 +80,10 @@ export type ListProductsQuery = ListQuery & {
   isActive?: boolean;
   isAmazingDeal?: boolean;
   isFeatured?: boolean;
+  /** مرتب‌سازی بر اساس قیمت مؤثر؛ نبود = ترتیب پیش‌فرض */
+  sort?: PriceSort;
+  /** فقط مواردی که قیمت مؤثرشان ۰ است */
+  noPrice?: boolean;
 };
 
 export type CreateProductInput = {

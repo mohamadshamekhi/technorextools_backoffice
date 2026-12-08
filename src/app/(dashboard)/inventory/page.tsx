@@ -5,7 +5,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { SearchField } from "@/components/ui/search-field";
 import { CatalogFilterButton } from "@/components/ui/catalog-filter-button";
 import { inventoryApi } from "@/lib/api";
-import { parsePageParams } from "@/lib/pagination";
+import { parsePageParams, parsePriceSort } from "@/lib/pagination";
 import { loadProductRefs } from "../products/product-refs";
 import { InventoryRow } from "./inventory-row";
 
@@ -24,6 +24,8 @@ export default async function InventoryPage({
   const lowStock = sp.lowStock === "1";
   const categoryId = typeof sp.categoryId === "string" ? sp.categoryId : undefined;
   const brandId = typeof sp.brandId === "string" ? sp.brandId : undefined;
+  const sort = parsePriceSort(sp.sort);
+  const noPrice = sp.noPrice === "true" || undefined;
 
   const [{ items, total }, { brands, categories }] = await Promise.all([
     inventoryApi.list({
@@ -33,6 +35,8 @@ export default async function InventoryPage({
       lowStock: lowStock || undefined,
       categoryId,
       brandId,
+      sort,
+      noPrice,
     }),
     loadProductRefs(),
   ]);
@@ -50,6 +54,8 @@ export default async function InventoryPage({
               basePath="/inventory"
               categories={categories}
               brands={brands}
+              statuses={["no_price"]}
+              defaultSortLabel="آخرین به‌روزرسانی"
             />
           </>
         }
