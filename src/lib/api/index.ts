@@ -15,6 +15,7 @@ export * as brandsApi from "./backoffice/brands";
 export * as sparePartsApi from "./backoffice/spare-parts";
 export * as categoriesApi from "./backoffice/categories";
 export * as discountsApi from "./backoffice/discounts";
+export * as invoicesApi from "./backoffice/invoices";
 export * as bundlesApi from "./backoffice/bundles";
 export * as contentApi from "./backoffice/content";
 export * as commentsApi from "./backoffice/comments";
