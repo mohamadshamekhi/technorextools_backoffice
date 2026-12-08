@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { SelectInput, SubmitButton, TextInput } from "@/components/ui/form-controls";
+import { JalaliDateInput } from "@/components/ui/jalali-date-input";
 import { TXN_SOURCE_LABEL, TXN_TYPE_LABEL } from "@/lib/api/backoffice/accounting-labels";
 
 type Option = { id: string; title: string };
@@ -56,14 +57,14 @@ export function TransactionFilters({
       onSubmit={handleSubmit}
       className="grid grid-cols-1 gap-3 rounded-2xl border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-4"
     >
-      <label className={field}>
+      <div className={field}>
         <span className={caption}>از تاریخ</span>
-        <TextInput type="date" dir="ltr" value={v.from} onChange={(e) => set("from", e.target.value)} />
-      </label>
-      <label className={field}>
+        <JalaliDateInput ariaLabel="از تاریخ" value={v.from} max={v.to || undefined} onChange={(d) => set("from", d)} />
+      </div>
+      <div className={field}>
         <span className={caption}>تا تاریخ</span>
-        <TextInput type="date" dir="ltr" value={v.to} onChange={(e) => set("to", e.target.value)} />
-      </label>
+        <JalaliDateInput ariaLabel="تا تاریخ" value={v.to} min={v.from || undefined} onChange={(d) => set("to", d)} />
+      </div>
       <label className={field}>
         <span className={caption}>نوع</span>
         <SelectInput value={v.type} onChange={(e) => set("type", e.target.value)}>

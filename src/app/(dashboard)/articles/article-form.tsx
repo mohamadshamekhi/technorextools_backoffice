@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   TextField,
+  DateField,
   TextAreaField,
   SubmitButton,
   FormMessage,
@@ -164,11 +165,9 @@ export function ArticleForm({ article }: { article?: BackofficeArticle }) {
         errors={errors}
         onErrorClear={clearError}
       />
-      <TextField
-        label="تاریخ انتشار (YYYY-MM-DD)"
+      <DateField
+        label="تاریخ انتشار"
         name="publishedAt"
-        type="date"
-        dir="ltr"
         hint="خالی = پیش‌نویس"
         value={publishedAt}
         onChange={setPublishedAt}

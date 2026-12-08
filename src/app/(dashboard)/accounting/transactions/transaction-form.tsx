@@ -8,6 +8,7 @@ import {
   SubmitButton,
   TextAreaField,
   TextField,
+  DateField,
 } from "@/components/ui/form-controls";
 import { clearFieldError, invalid, type ActionResult, type FieldErrors } from "@/lib/forms";
 import { TXN_TYPE_LABEL } from "@/lib/api/backoffice/accounting-labels";
@@ -162,11 +163,9 @@ export function TransactionForm({
           errors={errors}
           onErrorClear={clearError}
         />
-        <TextField
+        <DateField
           label="تاریخ"
           name="occurredAt"
-          type="date"
-          dir="ltr"
           required
           value={date}
           onChange={setDate}

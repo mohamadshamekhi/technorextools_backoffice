@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { TextInput, SubmitButton } from "@/components/ui/form-controls";
+import { SubmitButton } from "@/components/ui/form-controls";
+import { JalaliDateInput } from "@/components/ui/jalali-date-input";
 
 export function ReportRangeForm({ from, to }: { from: string; to: string }) {
   const router = useRouter();
@@ -19,26 +20,24 @@ export function ReportRangeForm({ from, to }: { from: string; to: string }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-3">
-      <label className="text-sm">
+      <div className="text-sm">
         <span className="mb-1 block text-muted">از تاریخ</span>
-        <TextInput
-          type="date"
-          dir="ltr"
+        <JalaliDateInput
+          ariaLabel="از تاریخ"
           value={f}
-          onChange={(e) => setF(e.target.value)}
+          onChange={setF}
           className="w-44"
         />
-      </label>
-      <label className="text-sm">
+      </div>
+      <div className="text-sm">
         <span className="mb-1 block text-muted">تا تاریخ</span>
-        <TextInput
-          type="date"
-          dir="ltr"
+        <JalaliDateInput
+          ariaLabel="تا تاریخ"
           value={t}
-          onChange={(e) => setT(e.target.value)}
+          onChange={setT}
           className="w-44"
         />
-      </label>
+      </div>
       <SubmitButton pending={isPending}>اعمال</SubmitButton>
     </form>
   );
