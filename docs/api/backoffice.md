@@ -316,8 +316,6 @@ Perm: `users.manage`. Body: `updateUserSchema` (partial). `roleId` assigns a rol
 
 **List Products**
 
-Optional `sort` (price_asc|price_desc, effective price) and `noPrice=true` (effective price ≤ 0) — ranked in memory over the filtered set.
-
 - auth: (inherits collection default: Bearer {{accessToken}})
 - query:
   - `skip=0`
@@ -464,8 +462,6 @@ Optional `sort` (price_asc|price_desc, effective price) and `noPrice=true` (effe
 
 **List Variants**
 
-Optional `sort` (price_asc|price_desc, effective price) and `noPrice=true` (effective price ≤ 0) — ranked in memory over the filtered set.
-
 - auth: (inherits collection default: Bearer {{accessToken}})
 - query:
   - `skip=0`
@@ -541,6 +537,101 @@ Optional `sort` (price_asc|price_desc, effective price) and `noPrice=true` (effe
 ### PATCH /backoffice/orders/{{orderNumber}}/confirm-cash-payment
 
 **Confirm Cash Payment**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+## Invoices
+
+### GET /backoffice/invoices?kind=proforma&skip=0&take=20
+
+**List Invoices**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+- query:
+  - `kind=proforma`
+  - `skip=0`
+  - `take=20`
+
+### POST /backoffice/invoices
+
+**Create Invoice**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "kind": "proforma",
+  "customer": {
+    "name": "علی رضایی",
+    "companyName": "شرکت نمونه",
+    "nationalId": "0012345678",
+    "mobile": "09121234567",
+    "postalCode": "1234567890",
+    "address": "تهران، خیابان آزادی"
+  },
+  "items": [
+    {
+      "variantId": "{{variantId}}",
+      "qty": 2
+    },
+    {
+      "title": "هزینه نصب",
+      "unitPrice": 500000,
+      "qty": 1,
+      "unit": "خدمت"
+    }
+  ],
+  "extraDiscount": 0,
+  "shippingCost": 150000,
+  "note": "اعتبار پیش‌فاکتور ۳ روز",
+  "validUntil": "2026-12-31T00:00:00.000Z",
+  "attachment": "ندارد"
+}
+```
+
+### GET /backoffice/invoices/{{invoiceId}}
+
+**Invoice Detail**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### PATCH /backoffice/invoices/{{invoiceId}}
+
+**Update Proforma**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "shippingCost": 0,
+  "note": "ارسال رایگان"
+}
+```
+
+### POST /backoffice/invoices/{{invoiceId}}/convert
+
+**Convert Proforma → Invoice**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+### POST /backoffice/invoices/from-order/{{orderNumber}}
+
+**Invoice From Order**
+
+- auth: (inherits collection default: Bearer {{accessToken}})
+
+```json
+{
+  "kind": "invoice",
+  "customer": {
+    "nationalId": "0012345678"
+  }
+}
+```
+
+### POST /backoffice/invoices/{{invoiceId}}/cancel
+
+**Cancel Invoice**
 
 - auth: (inherits collection default: Bearer {{accessToken}})
 

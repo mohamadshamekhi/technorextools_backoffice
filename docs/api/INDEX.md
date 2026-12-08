@@ -11,7 +11,7 @@
 - `POST /auth/logout` — Logout
 - `PATCH /auth/me` — Update Profile
 
-## Backoffice — `backoffice.md` (123)
+## Backoffice — `backoffice.md` (130)
 
 - `GET {{baseUrl}}/api/v1/backoffice/badges` — Badge counts
 - `POST {{baseUrl}}/api/v1/backoffice/badges/newsletter/seen` — Mark section seen
@@ -58,6 +58,13 @@
 - `GET /backoffice/orders/{{orderNumber}}` — Order Detail
 - `PATCH /backoffice/orders/{{orderNumber}}/status` — Set Order Status
 - `PATCH /backoffice/orders/{{orderNumber}}/confirm-cash-payment` — Confirm Cash Payment
+- `GET /backoffice/invoices?kind=proforma&skip=0&take=20` — List Invoices
+- `POST /backoffice/invoices` — Create Invoice
+- `GET /backoffice/invoices/{{invoiceId}}` — Invoice Detail
+- `PATCH /backoffice/invoices/{{invoiceId}}` — Update Proforma
+- `POST /backoffice/invoices/{{invoiceId}}/convert` — Convert Proforma → Invoice
+- `POST /backoffice/invoices/from-order/{{orderNumber}}` — Invoice From Order
+- `POST /backoffice/invoices/{{invoiceId}}/cancel` — Cancel Invoice
 - `GET /backoffice/payments?skip=0&take=20` — List Payments
 - `GET /backoffice/shipping-methods` — List Shipping Methods
 - `POST /backoffice/shipping-methods` — Create Shipping Method
@@ -137,7 +144,7 @@
 - `GET /backoffice/crawler/runs/{{crawlerRunId}}` — Get Run Detail
 - `DELETE /backoffice/crawler/jobs/{{crawlerJobId}}` — Delete Job
 
-## Storefront — `storefront.md` (50)
+## Storefront — `storefront.md` (51)
 
 - `GET /storefront/catalog/categories` — Category Tree
 - `GET /storefront/catalog/brands` — List Brands
@@ -189,6 +196,7 @@
 - `POST /storefront/repairs` — Create Repair Request
 - `POST /storefront/repairs/{{repairId}}/decision` — Decide Repair Quote
 - `GET /storefront/repairs/{{repairId}}` — Repair Request Detail
+- `GET /storefront/invoices/{{invoiceToken}}` — Public Invoice
 
 ## Torob — `torob.md` (4)
 

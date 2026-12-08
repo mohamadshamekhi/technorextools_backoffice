@@ -468,3 +468,11 @@
 **Repair Request Detail**
 
 - auth: (inherits collection default: Bearer {{accessToken}})
+
+## Invoices
+
+### GET /storefront/invoices/{{invoiceToken}}
+
+**Public Invoice**
+
+- auth: none

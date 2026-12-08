@@ -22,6 +22,13 @@
   --danger-surface: #fee2e2;
   --info: #4338ca;
   --info-surface: #e0e7ff;
+
+  /* رنگ‌های برند تکنورکس — فقط سند چاپی فاکتور/پیش‌فاکتور (از لوگو) */
+  --brand: #135a77;
+  --brand-deep: #0d3f55;
+  --brand-accent: #2aa5d3;
+  --brand-steel: #7e7f7f;
+  --brand-paper: #f2f3f5;
 }
 
 @theme inline {
@@ -42,6 +49,11 @@
   --color-danger-surface: var(--danger-surface);
   --color-info: var(--info);
   --color-info-surface: var(--info-surface);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-steel: var(--brand-steel);
+  --color-brand-paper: var(--brand-paper);
   --font-sans: "Vazirmatn", "IRANSans", Tahoma, "Segoe UI", sans-serif;
 }
 
@@ -60,4 +72,20 @@ body {
 
 * {
   border-color: var(--border);
+}
+
+/* چاپ سند فاکتور: A4 بدون حاشیه‌ی مرورگر و با حفظ رنگ پس‌زمینه‌ها */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html,
+  body {
+    background: #ffffff;
+  }
+}
+.invoice-sheet {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }

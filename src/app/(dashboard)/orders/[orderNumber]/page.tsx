@@ -14,6 +14,7 @@ import {
 import { ORDER_STATUS_TONE } from "../order-status";
 import { OrderStatusForm } from "./order-status-form";
 import { ConfirmCashPaymentButton } from "./confirm-cash-payment-button";
+import { IssueInvoiceButtons } from "./issue-invoice-buttons";
 import { formatToman, formatDateTime, formatNumber } from "@/lib/format";
 
 export const metadata: Metadata = { title: "جزئیات سفارش" };
@@ -118,6 +119,14 @@ export default async function OrderDetailPage({
               currentTrackingNumber={order.trackingNumber ?? ""}
             />
           </Card>
+          {!["cancelled", "abandoned", "payment_failed"].includes(order.status) && (
+            <Card title="فاکتور">
+              <IssueInvoiceButtons
+                orderNumber={orderNumber}
+                canInvoice={["paid", "processing", "shipped", "delivered"].includes(order.status)}
+              />
+            </Card>
+          )}
         </div>
       </div>
     </>

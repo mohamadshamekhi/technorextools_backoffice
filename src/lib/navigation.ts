@@ -22,6 +22,7 @@ import {
   Send,
   Wrench,
   FileText,
+  ReceiptText,
   Newspaper,
   MapPin,
   Search,
@@ -51,6 +52,7 @@ export const navItems: NavItem[] = [
   { title: "داشبورد", href: "/", icon: LayoutDashboard, section: "اصلی" },
 
   { title: "سفارش‌ها", href: "/orders", icon: ShoppingCart, section: "فروش" },
+  { title: "فاکتور و پیش‌فاکتور", href: "/invoices", icon: ReceiptText, section: "فروش" },
   { title: "پرداخت‌ها", href: "/payments", icon: CreditCard, section: "فروش" },
   { title: "روش‌های پرداخت", href: "/payment-methods", icon: Wallet, section: "فروش" },
   { title: "کدهای تخفیف", href: "/discounts", icon: BadgePercent, section: "فروش" },
