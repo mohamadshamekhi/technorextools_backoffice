@@ -59,19 +59,33 @@ export function fail(
   if (error instanceof Error && "displayMessage" in error) {
     const apiError = error as Error & {
       displayMessage: string;
-      body?: { errors?: Record<string, unknown> };
+      body?: {
+        fieldErrors?: Record<string, unknown>;
+        errors?: Record<string, unknown>;
+        formErrors?: unknown;
+      };
     };
-    const raw = apiError.body?.errors;
-    const fieldErrors =
-      raw && Object.keys(raw).length
-        ? Object.fromEntries(
-            Object.entries(raw).map(([key, msgs]) => [
-              key,
-              Array.isArray(msgs) ? msgs[0] : String(msgs),
-            ]),
-          )
-        : undefined;
-    return { ok: false, message: apiError.displayMessage, fieldErrors };
+    // بک‌اند خطاهای فیلدی را در `fieldErrors` می‌فرستد؛ `errors` برای سازگاری با شکل قدیمی است
+    const raw = apiError.body?.fieldErrors ?? apiError.body?.errors;
+    const entries = raw
+      ? Object.entries(raw)
+          .map(([key, msgs]): [string, string] => [
+            key,
+            Array.isArray(msgs) ? String(msgs[0] ?? "") : String(msgs),
+          ])
+          .filter(([, msg]) => msg)
+      : [];
+    const fieldErrors = entries.length ? Object.fromEntries(entries) : undefined;
+    const formErrors = apiError.body?.formErrors;
+    // اولین علت مشخص را به پیام کلی می‌چسبانیم تا حتی فرمی که کلید فیلد را نمی‌شناسد
+    // (مثلاً کلید سطح اولِ `customer`) بگوید دقیقاً چه چیزی اشکال دارد
+    const firstReason =
+      entries[0]?.[1] ?? (Array.isArray(formErrors) ? formErrors.find((m) => typeof m === "string") : undefined);
+    const message =
+      firstReason && !apiError.displayMessage.includes(firstReason)
+        ? `${apiError.displayMessage}: ${firstReason}`
+        : apiError.displayMessage;
+    return { ok: false, message, fieldErrors };
   }
   return { ok: false, message: fallback };
 }

@@ -55,6 +55,11 @@ export function toPersianDigits(value: string | number): string {
   return String(value).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 }
 
+/** ارقام فارسی/عربی (۰-۹ / ٠-٩) → لاتین؛ برای فیلدهایی که به regex بک‌اند می‌رسند */
+export function toLatinDigits(value: string): string {
+  return value.replace(/[۰-۹٠-٩]/g, (d) => String(d.charCodeAt(0) % 16));
+}
+
 function toDate(input: string | number | Date | null | undefined): Date | null {
   if (input == null || input === "") return null;
   const date = input instanceof Date ? input : new Date(input);

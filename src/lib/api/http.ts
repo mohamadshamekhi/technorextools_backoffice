@@ -19,6 +19,9 @@ export type ApiErrorBody = {
   /** جزئیات ساختاریِ خطا؛ شرط‌ها باید روی `details.code` باشد نه متن پیام */
   details?: { code?: string; [key: string]: unknown };
   errors?: Record<string, string[]>;
+  /** خطاهای فیلدی اعتبارسنجی Zod بک‌اند؛ کلیدها فقط سطح اول‌اند (مثلاً `customer`، نه `customer.mobile`) */
+  fieldErrors?: Record<string, string[]>;
+  formErrors?: string[];
 };
 
 export class ApiError extends Error {
