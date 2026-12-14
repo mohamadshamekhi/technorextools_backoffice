@@ -103,6 +103,8 @@ export type CreateInvoiceInput = {
   items: InvoiceLineInput[];
   extraDiscount?: number;
   shippingCost?: number;
+  /** درصد مالیات بر ارزش افزوده؛ ۰ = بدون مالیات (ردیفش در سند نمایش داده نمی‌شود) */
+  taxPercent?: number;
   note?: string;
   attachment?: string;
   validUntil?: string;

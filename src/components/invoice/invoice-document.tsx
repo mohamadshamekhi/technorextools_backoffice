@@ -2,7 +2,11 @@ import { Instagram, Phone, Smartphone, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Invoice } from "@/lib/api/backoffice/invoices";
 import { formatDate, formatNumber } from "@/lib/format";
-import { INVOICE_BRAND_EN, INVOICE_KIND_META, MIN_INVOICE_ROWS } from "@/lib/invoice";
+import {
+  INVOICE_BRAND_EN,
+  INVOICE_KIND_META,
+  MIN_INVOICE_ROWS,
+} from "@/lib/invoice";
 
 /** فیلدهای لازم برای چاپ — همان شکل نمای عمومی بک‌اند */
 export type InvoiceDocumentData = Pick<
@@ -33,8 +37,12 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
   const meta = INVOICE_KIND_META[invoice.kind];
   const fillerRows = Math.max(0, MIN_INVOICE_ROWS - invoice.items.length);
   const { seller, customer } = invoice;
-  const customerName = [customer.name, customer.companyName].filter(Boolean).join(" / ");
-  const customerPhone = [customer.mobile, customer.phone].filter(Boolean).join(" - ");
+  const customerName = [customer.name, customer.companyName]
+    .filter(Boolean)
+    .join(" / ");
+  const customerPhone = [customer.mobile, customer.phone]
+    .filter(Boolean)
+    .join(" - ");
   const customerIds = [
     customer.nationalId && `کد/شناسه ملی: ${customer.nationalId}`,
     customer.economicCode && `کد اقتصادی: ${customer.economicCode}`,
@@ -63,7 +71,10 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
             <span className="text-foreground">{brandHead(seller.name)}</span>
             <span className="text-brand">{brandTail(seller.name)}</span>
           </p>
-          <p className="text-[26px] font-black leading-none tracking-wide text-foreground" dir="ltr">
+          <p
+            className="text-[26px] font-black leading-none tracking-wide text-foreground"
+            dir="ltr"
+          >
             {INVOICE_BRAND_EN.main}
           </p>
           <p
@@ -91,7 +102,10 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
           <MetaRow label="تاریخ صدور:" value={formatDate(invoice.issuedAt)} />
           <MetaRow label="پیوست:" value={invoice.attachment} />
           {invoice.kind === "proforma" && invoice.validUntil && (
-            <MetaRow label="اعتبار تا:" value={formatDate(invoice.validUntil)} />
+            <MetaRow
+              label="اعتبار تا:"
+              value={formatDate(invoice.validUntil)}
+            />
           )}
         </dl>
 
@@ -128,7 +142,9 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
               <MetaRow label="شماره تماس:" value={customerPhone} small ltr />
               <MetaRow label="آدرس:" value={customer.address} small />
               {customerIds.length > 0 && (
-                <p className="pt-0.5 text-[11px] text-muted">{customerIds.join(" · ")}</p>
+                <p className="pt-0.5 text-[11px] text-muted">
+                  {customerIds.join(" · ")}
+                </p>
               )}
             </dl>
           </div>
@@ -171,7 +187,9 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
                 <Td>
                   {formatNumber(line.qty)}
                   {line.unit !== "عدد" && (
-                    <span className="ms-1 text-[11px] text-muted">{line.unit}</span>
+                    <span className="ms-1 text-[11px] text-muted">
+                      {line.unit}
+                    </span>
                   )}
                 </Td>
                 <Td className="tabular-nums">{formatNumber(line.unitPrice)}</Td>
@@ -182,7 +200,9 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
             ))}
             {Array.from({ length: fillerRows }, (_, i) => (
               <tr key={`empty-${i}`} aria-hidden>
-                <Td className="font-bold">{formatNumber(invoice.items.length + i + 1)}</Td>
+                <Td className="font-bold">
+                  {formatNumber(invoice.items.length + i + 1)}
+                </Td>
                 <Td />
                 <Td />
                 <Td />
@@ -198,11 +218,16 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
         <div className="min-h-[34mm] flex-1 rounded-xl border border-brand-steel/40 bg-brand-paper px-4 py-3">
           <p className="text-[15px] font-bold">توضیحات:</p>
           {invoice.note ? (
-            <p className="mt-1 whitespace-pre-line text-[12.5px]">{invoice.note}</p>
+            <p className="mt-1 whitespace-pre-line text-[12.5px]">
+              {invoice.note}
+            </p>
           ) : (
             <div aria-hidden className="mt-3 space-y-5">
               {[0, 1, 2].map((k) => (
-                <div key={k} className="border-b border-dotted border-brand-steel/60" />
+                <div
+                  key={k}
+                  className="border-b border-dotted border-brand-steel/60"
+                />
               ))}
             </div>
           )}
@@ -215,10 +240,12 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
             {invoice.shippingCost > 0 && (
               <SumRow label="هزینه ارسال:" value={invoice.shippingCost} />
             )}
-            <SumRow
-              label={`مالیات بر ارزش افزوده (${formatNumber(invoice.taxPercent)}٪):`}
-              value={invoice.taxAmount}
-            />
+            {invoice.taxPercent > 0 && (
+              <SumRow
+                label={`مالیات بر ارزش افزوده (${formatNumber(invoice.taxPercent)}٪):`}
+                value={invoice.taxAmount}
+              />
+            )}
             <SumRow label="مبلغ قابل پرداخت:" value={invoice.total} total />
           </tbody>
         </table>
@@ -235,13 +262,26 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceDocumentData }) {
               {seller.mobile}
             </ContactItem>
           )}
-          {seller.instagram && (
-            <ContactItem icon={<Instagram aria-hidden className="size-4" />}>
-              {seller.instagram}
-            </ContactItem>
+          {seller.mobile && (seller.instagram || seller.phone) && (
+            <li aria-hidden className="h-[11mm] w-px bg-white/40" />
           )}
-          {seller.phone && (
-            <ContactItem icon={<Phone aria-hidden className="size-4" />}>{seller.phone}</ContactItem>
+          {(seller.instagram || seller.phone) && (
+            <li>
+              <ul className="space-y-1.5">
+                {seller.instagram && (
+                  <ContactItem
+                    icon={<Instagram aria-hidden className="size-4" />}
+                  >
+                    {seller.instagram}
+                  </ContactItem>
+                )}
+                {seller.phone && (
+                  <ContactItem icon={<Phone aria-hidden className="size-4" />}>
+                    {seller.phone}
+                  </ContactItem>
+                )}
+              </ul>
+            </li>
           )}
         </ul>
         <div className="mb-[6mm] flex-1 px-[10mm] text-center">
@@ -281,7 +321,11 @@ function MetaRow({
 }) {
   return (
     <div className="flex items-baseline gap-2">
-      <dt className={`shrink-0 font-bold ${small ? "text-[13px] font-medium" : ""}`}>{label}</dt>
+      <dt
+        className={`shrink-0 font-bold ${small ? "text-[13px] font-medium" : ""}`}
+      >
+        {label}
+      </dt>
       <dd
         className={`min-h-[1.4em] flex-1 border-b border-dotted border-brand-steel/70 ${
           small ? "text-[12.5px]" : ""
@@ -339,10 +383,20 @@ function Td({
   );
 }
 
-function SumRow({ label, value, total }: { label: string; value: number; total?: boolean }) {
+function SumRow({
+  label,
+  value,
+  total,
+}: {
+  label: string;
+  value: number;
+  total?: boolean;
+}) {
   // مثل نمونه‌ی کاغذی: مبلغ صفر خالی می‌ماند (جز مبلغ قابل پرداخت)
   const shown = value === 0 && !total ? "" : formatNumber(value);
-  const labelTone = total ? "bg-brand text-white text-[15px]" : "bg-brand-deep text-white";
+  const labelTone = total
+    ? "bg-brand text-white text-[15px]"
+    : "bg-brand-deep text-white";
   return (
     <tr>
       <th
@@ -362,7 +416,13 @@ function SumRow({ label, value, total }: { label: string; value: number; total?:
   );
 }
 
-function ContactItem({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+function ContactItem({
+  icon,
+  children,
+}: {
+  icon: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <li className="flex items-center gap-2" dir="ltr">
       {icon}

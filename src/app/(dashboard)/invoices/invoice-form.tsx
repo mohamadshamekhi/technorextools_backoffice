@@ -4,6 +4,7 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import {
+  CheckboxField,
   DateField,
   Field,
   FormMessage,
@@ -26,7 +27,8 @@ import { DEFAULT_PROFORMA_NOTE, INVOICE_KIND_LABELS } from "@/lib/invoice";
 import { createInvoiceAction, updateInvoiceAction } from "./actions";
 
 /** نرخ مالیات بر ارزش افزوده — همان مقدار ثابت بک‌اند (فقط برای پیش‌نمایش جمع) */
-const TAX_PERCENT = 10;
+/** درصد پیش‌فرض مالیات وقتی تیک آن زده می‌شود */
+const DEFAULT_TAX_PERCENT = 10;
 const MANUAL = "";
 
 type Row = {
@@ -127,6 +129,11 @@ export function InvoiceForm({
   );
   const [shipping, setShipping] = useState(String(invoice?.shippingCost ?? 0));
   const [extraDiscount, setExtraDiscount] = useState(String(invoice?.extraDiscount ?? 0));
+  const [hasTax, setHasTax] = useState((invoice?.taxPercent ?? 0) > 0);
+  const [taxPercentInput, setTaxPercentInput] = useState(
+    String(invoice?.taxPercent || DEFAULT_TAX_PERCENT),
+  );
+  const taxPercent = hasTax ? toInt(taxPercentInput) : 0;
   const [attachment, setAttachment] = useState(invoice?.attachment ?? "");
   const [note, setNote] = useState(
     invoice ? (invoice.note ?? "") : kind === "proforma" ? DEFAULT_PROFORMA_NOTE : "",
@@ -156,9 +163,9 @@ export function InvoiceForm({
     const lineDiscounts = rows.reduce((s, r) => s + toInt(r.discount), 0);
     const discount = Math.min(subtotal, lineDiscounts + toInt(extraDiscount));
     const taxable = subtotal - discount + toInt(shipping);
-    const tax = Math.round((taxable * TAX_PERCENT) / 100);
+    const tax = Math.round((taxable * taxPercent) / 100);
     return { subtotal, discount, tax, total: taxable + tax };
-  }, [rows, extraDiscount, shipping]);
+  }, [rows, extraDiscount, shipping, taxPercent]);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -169,6 +176,9 @@ export function InvoiceForm({
       if (toInt(r.qty) < 1) fieldErrors[`items.${i}.qty`] = "حداقل ۱";
     });
     if (rows.length === 0) fieldErrors.items = "حداقل یک ردیف لازم است.";
+    if (hasTax && (taxPercent < 1 || taxPercent > 100)) {
+      fieldErrors.taxPercent = "درصد مالیات باید بین ۱ تا ۱۰۰ باشد.";
+    }
     if (Object.keys(fieldErrors).length) {
       setResult(invalid(fieldErrors));
       return;
@@ -194,6 +204,7 @@ export function InvoiceForm({
       items,
       shippingCost: toInt(shipping),
       extraDiscount: toInt(extraDiscount),
+      taxPercent,
     };
 
     setResult(null);
@@ -374,6 +385,29 @@ export function InvoiceForm({
           errors={errors}
           onErrorClear={clearError}
         />
+        <div className="space-y-2">
+          <CheckboxField
+            id="hasTax"
+            label="مالیات بر ارزش افزوده"
+            checked={hasTax}
+            onChange={(v) => {
+              setHasTax(v);
+              clearError("taxPercent");
+            }}
+          />
+          {hasTax && (
+            <TextField
+              name="taxPercent"
+              label="درصد مالیات"
+              dir="ltr"
+              inputMode="numeric"
+              value={taxPercentInput}
+              onChange={setTaxPercentInput}
+              errors={errors}
+              onErrorClear={clearError}
+            />
+          )}
+        </div>
         <TextField
           name="attachment"
           label="پیوست"
@@ -410,7 +444,9 @@ export function InvoiceForm({
         <SummaryRow label="جمع کل کالا" value={totals.subtotal} />
         <SummaryRow label="تخفیف" value={totals.discount} />
         {toInt(shipping) > 0 && <SummaryRow label="هزینه ارسال" value={toInt(shipping)} />}
-        <SummaryRow label={`مالیات بر ارزش افزوده (${formatNumber(TAX_PERCENT)}٪)`} value={totals.tax} />
+        {taxPercent > 0 && (
+          <SummaryRow label={`مالیات بر ارزش افزوده (${formatNumber(taxPercent)}٪)`} value={totals.tax} />
+        )}
         <div className="flex justify-between border-t pt-2 text-base font-bold">
           <dt>مبلغ قابل پرداخت</dt>
           <dd className="tabular-nums">{formatToman(totals.total)}</dd>
