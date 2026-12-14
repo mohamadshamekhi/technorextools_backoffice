@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/form-controls";
 import { SearchableSelect, type SearchableSelectOption } from "@/components/ui/searchable-select";
 import { clearFieldError, invalid, type ActionResult } from "@/lib/forms";
-import { formatNumber, formatToman } from "@/lib/format";
+import { formatNumber, formatToman, toLatinDigits } from "@/lib/format";
 import type { InventoryVariant } from "@/lib/api/backoffice/inventory";
 import type {
   Invoice,
@@ -51,8 +51,10 @@ const CUSTOMER_FIELDS: { name: keyof InvoicePartyInput; label: string; ltr?: boo
 ];
 
 /** عدد ورودی را (با ارقام فارسی یا جداکننده) به عدد صحیح تبدیل می‌کند */
+const LTR_CUSTOMER_FIELDS = new Set<string>(CUSTOMER_FIELDS.filter((f) => f.ltr).map((f) => f.name));
+
 function toInt(v: string): number {
-  const latin = v.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[^\d]/g, "");
+  const latin = toLatinDigits(v).replace(/[^\d]/g, "");
   return latin ? Number(latin) : 0;
 }
 
@@ -174,7 +176,8 @@ export function InvoiceForm({
 
     const party = Object.fromEntries(
       Object.entries(customer)
-        .map(([k, v]) => [k, v.trim()])
+        // فیلدهای عددی (موبایل، کد ملی، …) با کیبورد فارسی تایپ می‌شوند؛ پیش از ارسال لاتین می‌شوند
+        .map(([k, v]) => [k, LTR_CUSTOMER_FIELDS.has(k) ? toLatinDigits(v).trim() : v.trim()])
         .filter(([, v]) => v),
     ) as InvoicePartyInput;
     const items: InvoiceLineInput[] = rows.map((r) => ({
@@ -220,6 +223,7 @@ export function InvoiceForm({
     <form onSubmit={handleSubmit} className="space-y-8" noValidate>
       <fieldset className="space-y-4">
         <legend className="mb-2 text-base font-bold">مشخصات مشتری</legend>
+        {errors?.customer && <FormMessage tone="danger">{errors.customer}</FormMessage>}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CUSTOMER_FIELDS.map((f) => (
             <TextField
